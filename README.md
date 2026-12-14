@@ -1,82 +1,36 @@
-# Local Trading Master
+# Trading Master
 
-A local, paper-only trading research system. The Master LangGraph agent
-coordinates NIFTY 100 stock selection, intraday paper execution, public market
-research, and persistent learning memory. **It does not submit real orders.**
+Trading Master is a local, paper-only intraday research application for Indian
+equities. It combines a LangGraph **Master** agent, a Streamlit dashboard,
+NIFTY 100 activity screening, live-candle paper execution, cited public
+research, and local learning memory.
 
-## What the daily paper session does
+> **Safety:** the application does not place real orders. Breeze is used for
+> market-data and account-context features only.
 
-Start the session from the dashboard on an NSE weekday during **09:15–15:30
-IST**. Keep the dashboard process and computer running. The Master:
+## Features
 
-1. Scans the NIFTY 100 using the latest *completed* daily candles and selects
-   up to 25 stocks whose volume is at least 1.5× their preceding 20-session
-   average and whose absolute move is at least 2%.
-2. Polls 5-minute market-data candles for those candidates and simulates two
-   isolated long-only strategies:
-   - **ORB:** uses the 09:15–09:30 range, enters on a completed candle
-     crossing above the range high, and sets the stop at the range low.
-   - **VWAP reclaim:** enters on a completed bullish candle crossing from at
-     or below session VWAP to above VWAP; the signal-candle low is the stop.
-   Both target 2R by default and exit at the stop/target or during the closing
-   part of the session. Each strategy can open at most one position per symbol
-   per day.
-3. Persists simulated entries, exits, and realized P&L in SQLite. The portfolio
-   starts with ₹100,000 virtual capital, risks at most 1% of equity per trade,
-   and allows at most five open positions. The simulation includes 0.1% costs
-   per side; stop-first handling is used when a candle touches both stop and
-   target.
-4. Stores each closed simulated trade in local ChromaDB memory immediately,
-   stores a daily observation at session end, and can ask the Trader sub-agent
-   to reflect on the recorded paper results.
+- Dashboard-controlled paper sessions for verified NSE trading days.
+- Two live-candle strategies:
+  - opening-range breakout (ORB);
+  - VWAP reclaim.
+- Multiple NIFTY 100 pickers: balanced activity, volume surge, momentum
+  leaders, and a ranked best-available fallback; the Master chooses a named
+  picker for each scan/session.
+- Model/provider configuration in the Agent orchestration page. Saved choices
+  apply to the next run and no popup is shown when a session starts.
+- Fixed 1% virtual equity risk per trade and five-open-position limit.
+- SQLite trade ledger, session leases, progress, equity marks, proposals,
+  research citations, model usage, and retryable memory outbox.
+- ChromaDB vector memory with Ollama embeddings.
+- Ollama, OpenAI, and OpenRouter chat-provider support.
+- RSS market news, intraday strategy research, and NSE-disclosure retrieval.
+- Approval-gated strategy parameter proposals.
+- CSV export and strategy/symbol/mark-to-market performance reports.
 
-The Master uses no historical backtest results to open daily positions. The
-older Kotegawa and ORB command-line modules remain in `strategies/paper/` but
-are not exposed by the Master dashboard.
+## Quick start
 
-## Research and learning
-
-- **Market news** and **intraday strategy research** use public Google News
-  RSS search results restricted to selected Indian financial publishers,
-  including LiveMint, BusinessLine, Economic Times, Moneycontrol, Financial
-  Express, and CNBC-TV18.
-- **NSE disclosures** use a separate query restricted to `nseindia.com`.
-  Returned titles, dates, summaries, and source URLs are stored locally and
-  cited in Master responses.
-- Research descriptions and paper-session observations are embedded with the
-  local Ollama `nomic-embed-text` model and persisted in `data/chroma/`.
-- The SQLite ledger and Chroma data live under `data/`; they are ignored by
-  Git. Breeze credentials are loaded from root `Secrets.json` and are never
-  written to the research memory.
-- The Master may create a **pending strategy proposal**. Proposals do not
-  change behavior until approved in the dashboard. Approval can adjust target
-  R (1.0–3.0), minimum relative volume (1.0–3.0×), or minimum absolute daily
-  move (1.0–5.0%), or maximum VWAP entry extension (0.1–1.5%). The 1% risk
-  and five-position limits are fixed.
-- The Master summarizes and cites research; it does not download or execute
-  internet code.
-
-## Project layout
-
-```text
-master.py                         Master LangGraph agent and session controls
-dashboard.py                      Master-only Streamlit UI
-paper_engine.py                   Multi-strategy live-candle paper simulator
-master_store.py                   SQLite ledger, reports, and proposals
-research.py                       RSS ingestion and ChromaDB memory
-nse_calendar.py                   NSE holiday checks, cache, and session gate
-picker.py                         NIFTY 100 unusual-activity picker
-trader.py                         Trader sub-agent and legacy strategy tools
-broker_secrets.py                 Validates and loads Secrets.json
-strategies/live/                  Isolated live ORB and VWAP-reclaim strategies
-strategies/paper/                 Older standalone paper/backtest scripts
-data/                             Ignored database, calendar cache, and memory
-Secrets.json                      Local Breeze credentials; do not commit
-```
-
-## Setup
-
-Use Python 3.10 or later. From the project directory:
+Use Python 3.10 or later.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -88,101 +42,156 @@ Create `Secrets.json` in the project root:
 {
   "API_KEY": "your-breeze-api-key",
   "API_SECRET": "your-breeze-api-secret",
-  "SESSION_TOKEN": "your-breeze-session-token"
+  "SESSION_TOKEN": "your-breeze-session-token",
+  "OPENAI_API_KEY": "optional",
+  "OPENROUTER_AI_API_KEY": "optional"
 }
 ```
 
-The file is excluded by `.gitignore`. Keep its values private. A valid Breeze
-session and permission to retrieve market data are required for picker scans
-and paper sessions. The system uses market-data endpoints only.
+`Secrets.json` is intentionally ignored. The only required keys for Breeze
+data access are `API_KEY`, `API_SECRET`, and `SESSION_TOKEN`.
+`OPENROUTER_API_KEY` is also accepted as an alias for the OpenRouter key.
 
-Install Ollama, start its local service, and pull the chat and embedding
-models:
-
-```powershell
-$env:OLLAMA_MODEL = "llama3.1"
-$env:OLLAMA_EMBEDDING_MODEL = "nomic-embed-text"
-$env:OLLAMA_BASE_URL = "http://localhost:11434"
-ollama pull llama3.1
-ollama pull nomic-embed-text
-```
-
-The picker also downloads the official NIFTY 100 constituent list. Research
-retrieval requires public internet access.
-
-## Run the dashboard
+Start the dashboard:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run dashboard.py
 ```
 
-The dashboard is the sole interaction point:
+Configure the Master and Trader providers/models on the **Agent
+orchestration** page. Saving changes does not interrupt the current run and
+the next chat/session will use them. Start a session only on a verified NSE
+trading day between 09:15 and 15:30 IST. Keep the dashboard process and
+computer running.
 
-- Start or stop the intraday paper session.
-- Follow session progress, feed heartbeat/errors, candidate symbols,
-  strategy-tagged trades, open positions, P&L, and drawdown.
-- Compare results per strategy and per symbol, and download the complete
-  trade history as CSV.
-- Ask Master for market news, strategy research, prior memory, or a report.
-- Review, approve, or reject pending strategy proposals.
-- Use the **Agent orchestration** page to see the agents, local Ollama models,
-  and the hand-off flow.
-
-Starting is enabled only on verified NSE trading days from 09:15 to 15:30
-IST. The dashboard retrieves the official NSE trading holiday feed and caches
-it under `data/`; if the feed is unavailable, the session is blocked unless a
-cache refreshed within the last seven days is available. The **Refresh NSE
-holiday calendar** button reports whether the refresh actually succeeded. You chose
-dashboard-controlled startup, so the session must be started manually each
-trading day; no Windows Task Scheduler task is registered. **15:45 IST is only
-an end-of-day reporting time** (the NSE cash session closes at 15:30 and the
-buffer allows final data to settle); it is not the time to start paper trades.
-
-## Run Master from the terminal
+Run the Master as a terminal agent:
 
 ```powershell
 .\.venv\Scripts\python.exe master.py
 ```
 
-## Safety and limitations
+## Ollama setup
 
-- Paper trading only: there are no order-placement tools in the Master agent.
-- An open paper session needs the dashboard process and computer to remain
-  running. Stopping the session asks the simulator to close open positions
-  using the latest available candles.
-- Market-data APIs can be delayed, incomplete, rate-limited, or unavailable.
-  Requests are retried and feed errors/last-data timestamps are shown in the
-  session status; missing data is not treated as a successful trade. Stale
-  running sessions are marked interrupted on application startup.
-- The simulator uses candle-based fills and does not model queue position,
-  partial fills, market impact, or all taxes and charges. Results are not
-  predictions of real trading performance.
-- News and strategy search results are external material. The agent stores
-  citations and summaries only; it does not execute external code.
+Install Ollama, start its service, and pull the chat and embedding models:
 
-## Completed roadmap items
+```powershell
+ollama pull llama3.1
+ollama pull nomic-embed-text
+```
 
-- Added independent live ORB and VWAP-reclaim paper strategies with a shared,
-  fixed 1%-per-trade risk budget and five-position cap.
-- Added the official NSE holiday-feed calendar gate, refresh control, cached
-  fallback policy, feed heartbeat/error counters, retries, and stale-run
-  detection.
-- Added drawdown and per-strategy/per-symbol reports plus full CSV export.
-- Expanded cited research sources and added an NSE-disclosures query.
-- Added approval-gated VWAP entry-extension tuning and an Agent orchestration
-  page showing components, local models, and their flow.
+Optional environment variables:
 
-## Future plans
+```text
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.1
+OLLAMA_MASTER_MODEL=llama3.1
+OLLAMA_TRADER_MODEL=llama3.1
+OLLAMA_EMBEDDING_MODEL=nomic-embed-text
+MASTER_MODEL_PROVIDER=ollama
+TRADER_MODEL_PROVIDER=ollama
+MASTER_MODEL_NAME=
+TRADER_MODEL_NAME=
+```
 
-- Add sector and market-regime labels to reports so strategy results can be
-  compared in context without automatically changing strategy behavior.
-- Build durable restart/reconnect handling that reconciles missed candles and
-  identifies any unrecovered simulated positions explicitly.
-- Add configurable notification delivery for session start/stop, prolonged
-  feed failures, and completed daily reports; notifications must never trigger
-  trades or approve proposals.
-- Add a user-reviewed corporate-action and event calendar to flag paper trades
-  affected by splits, results, or other material events.
-- Add authentication and access controls before exposing the dashboard beyond
-  the local machine.
-- on the orchestration page, allow user to pick available models
+OpenAI and OpenRouter selections send prompt and conversation context to the
+selected external provider. Master models used for tool orchestration must
+support tool calling.
+
+## Run a paper session
+
+1. Verify `Secrets.json`, Ollama/provider configuration, and the NSE calendar.
+2. Open the dashboard and start the session.
+3. Wait for the first completed 5-minute candle.
+4. The picker compares same-day cumulative volume with the preceding sessions
+   at the same time of day.
+5. The paper engine polls selected symbols and processes ORB/VWAP signals.
+6. Stop the session explicitly or let normal end-of-day handling complete it.
+
+Default limits:
+
+- virtual capital: ₹100,000;
+- maximum risk: 1% of equity per trade;
+- maximum open positions: 5;
+- target: 2R;
+- 0.1% modeled cost per side;
+- candle ambiguity: stop-first when one candle touches both stop and target;
+- maximum picker candidates: 25.
+
+An open paper session depends on the dashboard process remaining alive.
+Missing or stale candles are shown explicitly; they are not converted into
+successful trades or zero prices.
+
+## Project layout
+
+```text
+dashboard.py          Streamlit UI and dashboard session controls
+master.py             LangGraph Master agent and tool definitions
+trader.py             Trader sub-agent and legacy paper-strategy tools
+paper_engine.py       Candle polling and paper-position lifecycle
+picker.py             NIFTY 100 unusual-volume/activity scanner
+
+breeze_client.py      Lazy Breeze client, API budget, and rate limiter
+broker_secrets.py     Secrets.json validation and credential loading
+market_time.py        UTC/NSE timestamp conversions
+nse_calendar.py       NSE holiday feed, cache, and trading-day gate
+
+master_store.py       SQLite schema, ledger, reports, leases, and outbox
+research.py           RSS retrieval, research storage, and Chroma memory
+model_providers.py    Ollama/OpenAI/OpenRouter models and usage callbacks
+ollama_models.py      Local Ollama model discovery
+
+strategies/live/      Live-candle ORB and VWAP-reclaim signal modules
+strategies/paper/     Legacy standalone paper/backtest modules
+tests/                Unit tests for market time, providers, picker,
+                      calendar, paper engine, and related behavior
+data/                 Runtime SQLite, calendar cache, picker cache, Chroma
+logs/                 Optional runtime logs
+Secrets.json          Local credentials (ignored)
+README.md             User guide
+ARCHITECTURE.md       Technical architecture and data-flow documentation
+```
+
+Runtime data, virtual environments, logs, caches, and credentials are ignored
+by Git. Keep them outside source-control commits.
+
+## Tests
+
+Run the test suite from the project root:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m unittest discover -s tests -v
+```
+
+## Architecture and operations
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for:
+
+- component diagram;
+- runtime data flow;
+- SQLite and ChromaDB responsibilities;
+- strategy and risk rules;
+- Breeze/API throttling;
+- security and privacy boundaries;
+- restart/recovery behavior;
+- known limitations.
+
+## Known limitations
+
+- Market-data APIs may be delayed, incomplete, or unavailable.
+- Request counters are process-local, not account-wide.
+- Independent processes sharing Breeze credentials can consume the same quota.
+- Breeze timestamp behavior should be confirmed against the provider contract.
+- Simulated fills do not model queue priority, partial fills, slippage,
+  broker taxes, or every exchange charge.
+- ChromaDB memory writes are separate from SQLite trade transactions and are
+  recovered through the durable SQLite outbox.
+- External news/research is stored and cited; downloaded code is never run.
+- Internet-facing authentication and access control are not implemented.
+
+## Planned work
+
+- Optional sector and market-regime context for reports.
+- Broker account "My Data" holdings/funds view.
+- Configurable notifications that cannot trigger trades or approve proposals.
+- Stronger restart/reconnect reconciliation for missed candles.
+- Corporate-action and event annotations.

@@ -3,6 +3,7 @@ import csv
 import io
 import json
 import sqlite3
+import uuid
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -25,6 +26,7 @@ def _connect() -> Iterator[sqlite3.Connection]:
     connection.row_factory = sqlite3.Row
     try:
         connection.execute("PRAGMA journal_mode=WAL")
+        connection.execute("PRAGMA foreign_keys = ON")
         yield connection
         connection.commit()
     except Exception:
@@ -86,6 +88,15 @@ def initialize_store() -> None:
                 published_at TEXT,
                 created_at TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS model_usage (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                provider TEXT NOT NULL,
+                model TEXT NOT NULL,
+                input_tokens INTEGER NOT NULL,
+                output_tokens INTEGER NOT NULL,
+                total_tokens INTEGER NOT NULL,
+                created_at TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS learning_notes (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 created_at TEXT NOT NULL,
@@ -101,6 +112,42 @@ def initialize_store() -> None:
                 evidence TEXT NOT NULL,
                 parameters_json TEXT NOT NULL DEFAULT '{}',
                 status TEXT NOT NULL DEFAULT 'pending'
+            );
+            CREATE TABLE IF NOT EXISTS session_lease (
+                singleton_id INTEGER PRIMARY KEY CHECK (singleton_id = 1),
+                run_id INTEGER NOT NULL REFERENCES paper_runs(id),
+                owner_id TEXT NOT NULL,
+                heartbeat_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS memory_outbox (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_key TEXT NOT NULL UNIQUE,
+                event_type TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'pending',
+                attempts INTEGER NOT NULL DEFAULT 0,
+                last_error TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS position_marks (
+                trade_id INTEGER PRIMARY KEY REFERENCES paper_trades(id),
+                marked_at TEXT NOT NULL,
+                price REAL NOT NULL,
+                unrealized_pnl REAL NOT NULL,
+                risk_to_stop REAL NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS equity_snapshots (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_id INTEGER NOT NULL REFERENCES paper_runs(id),
+                measured_at TEXT NOT NULL,
+                equity REAL NOT NULL,
+                realized_pnl REAL NOT NULL,
+                unrealized_pnl REAL NOT NULL,
+                open_risk REAL NOT NULL,
+                open_positions INTEGER NOT NULL,
+                unmarked_positions INTEGER NOT NULL
             );
             """
         )
@@ -122,17 +169,121 @@ def initialize_store() -> None:
                 )
 
 
-def create_run(session_date: str, symbols: list[str]) -> int:
-    initialize_store()
+def record_model_usage(
+    provider: str,
+    model: str,
+    input_tokens: int,
+    output_tokens: int,
+) -> None:
+    if input_tokens < 0 or output_tokens < 0:
+        raise ValueError("Token counts cannot be negative.")
+    if not provider.strip() or not model.strip():
+        raise ValueError("Provider and model names are required.")
     with _connect() as connection:
+        _ensure_model_usage_table(connection)
+        connection.execute(
+            """
+            INSERT INTO model_usage (
+                provider, model, input_tokens, output_tokens, total_tokens, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                provider,
+                model,
+                input_tokens,
+                output_tokens,
+                input_tokens + output_tokens,
+                _now(),
+            ),
+        )
+
+
+def model_usage_report() -> list[dict[str, Any]]:
+    with _connect() as connection:
+        _ensure_model_usage_table(connection)
+        rows = connection.execute(
+            """
+            SELECT provider, model, COUNT(*) AS requests,
+                   SUM(input_tokens) AS input_tokens,
+                   SUM(output_tokens) AS output_tokens,
+                   SUM(total_tokens) AS total_tokens
+            FROM model_usage
+            GROUP BY provider, model
+            ORDER BY total_tokens DESC, provider, model
+            """
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def _ensure_model_usage_table(connection: sqlite3.Connection) -> None:
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS model_usage (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            provider TEXT NOT NULL,
+            model TEXT NOT NULL,
+            input_tokens INTEGER NOT NULL,
+            output_tokens INTEGER NOT NULL,
+            total_tokens INTEGER NOT NULL,
+            created_at TEXT NOT NULL
+        )
+        """
+    )
+
+
+def create_run(
+    session_date: str,
+    symbols: list[str],
+    owner_id: str | None = None,
+    lease_seconds: int = 120,
+) -> int:
+    if lease_seconds < 1:
+        raise ValueError("lease_seconds must be positive.")
+    initialize_store()
+    owner_id = owner_id or uuid.uuid4().hex
+    now = datetime.now(timezone.utc)
+    now_text = now.isoformat()
+    expires_at = (now + timedelta(seconds=lease_seconds)).isoformat()
+    with _connect() as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        lease = connection.execute(
+            "SELECT run_id, owner_id, expires_at FROM session_lease "
+            "WHERE singleton_id = 1"
+        ).fetchone()
+        if lease is not None:
+            if lease["expires_at"] > now_text:
+                raise RuntimeError(
+                    f"Paper session run {lease['run_id']} is already owned by "
+                    "another active session."
+                )
+            connection.execute(
+                """
+                UPDATE paper_runs
+                SET status = 'interrupted', finished_at = ?, detail = ?
+                WHERE id = ? AND status = 'running'
+                """,
+                (now_text, "Session lease expired before recovery.", lease["run_id"]),
+            )
+            connection.execute(
+                "DELETE FROM session_lease WHERE singleton_id = 1"
+            )
         cursor = connection.execute(
             """INSERT INTO paper_runs (
                 started_at, status, detail, session_date, symbols_json,
                 last_heartbeat_at
             ) VALUES (?, 'running', 'Preparing live paper session', ?, ?, ?)""",
-            (_now(), session_date, json.dumps(symbols), _now()),
+            (now_text, session_date, json.dumps(symbols), now_text),
         )
-        return int(cursor.lastrowid)
+        run_id = int(cursor.lastrowid)
+        connection.execute(
+            """
+            INSERT INTO session_lease (
+                singleton_id, run_id, owner_id, heartbeat_at, expires_at
+            ) VALUES (1, ?, ?, ?, ?)
+            """,
+            (run_id, owner_id, now_text, expires_at),
+        )
+        return run_id
 
 
 def update_run(
@@ -167,12 +318,60 @@ def update_run(
             f"UPDATE paper_runs SET {', '.join(fields)} WHERE id = ?",
             values,
         )
+        if finished:
+            connection.execute(
+                "DELETE FROM session_lease WHERE run_id = ?",
+                (run_id,),
+            )
+        else:
+            now = datetime.now(timezone.utc)
+            connection.execute(
+                """
+                UPDATE session_lease
+                SET heartbeat_at = ?, expires_at = ?
+                WHERE run_id = ?
+                """,
+                (
+                    now.isoformat(),
+                    (now + timedelta(seconds=120)).isoformat(),
+                    run_id,
+                ),
+            )
+
+
+def heartbeat_session_lease(
+    run_id: int,
+    owner_id: str,
+    lease_seconds: int = 120,
+) -> bool:
+    if lease_seconds < 1:
+        raise ValueError("lease_seconds must be positive.")
+    now = datetime.now(timezone.utc)
+    now_text = now.isoformat()
+    expires_at = (now + timedelta(seconds=lease_seconds)).isoformat()
+    with _connect() as connection:
+        cursor = connection.execute(
+            """
+            UPDATE session_lease
+            SET heartbeat_at = ?, expires_at = ?
+            WHERE singleton_id = 1 AND run_id = ? AND owner_id = ?
+            """,
+            (now_text, expires_at, run_id, owner_id),
+        )
+        if cursor.rowcount != 1:
+            return False
+        connection.execute(
+            "UPDATE paper_runs SET last_heartbeat_at = ? WHERE id = ?",
+            (now_text, run_id),
+        )
+    return True
 
 
 def record_feed_result(
     run_id: int,
     *,
     has_data: bool = False,
+    data_at: str | None = None,
     error: str | None = None,
 ) -> None:
     with _connect() as connection:
@@ -192,12 +391,15 @@ def record_feed_result(
             """
             UPDATE paper_runs
             SET last_heartbeat_at = ?,
-                last_data_at = CASE WHEN ? THEN ? ELSE last_data_at END,
+                last_data_at = CASE
+                    WHEN ? AND ? IS NOT NULL THEN ?
+                    ELSE last_data_at
+                END,
                 consecutive_errors = 0,
                 last_feed_error = NULL
             WHERE id = ?
             """,
-            (_now(), int(has_data), _now(), run_id),
+            (_now(), int(has_data), data_at, data_at, run_id),
         )
 
 
@@ -209,22 +411,65 @@ def interrupt_stale_runs(max_age_minutes: int = 3) -> int:
         - timedelta(minutes=max_age_minutes)
     ).isoformat()
     with _connect() as connection:
-        cursor = connection.execute(
+        now = datetime.now(timezone.utc)
+        now_text = now.isoformat()
+        expired = connection.execute(
             """
-            UPDATE paper_runs
-            SET status = 'interrupted', finished_at = ?, detail = ?,
-                last_heartbeat_at = ?
+            SELECT run_id FROM session_lease
+            WHERE expires_at <= ?
+            """,
+            (now_text,),
+        ).fetchall()
+        count = 0
+        for lease in expired:
+            cursor = connection.execute(
+                """
+                UPDATE paper_runs
+                SET status = 'interrupted', finished_at = ?, detail = ?,
+                    last_heartbeat_at = ?
+                WHERE id = ? AND status = 'running'
+                """,
+                (
+                    now_text,
+                    "Marked interrupted after the session lease expired.",
+                    now_text,
+                    lease["run_id"],
+                ),
+            )
+            count += cursor.rowcount
+            connection.execute(
+                "DELETE FROM session_lease WHERE run_id = ?",
+                (lease["run_id"],),
+            )
+        orphaned = connection.execute(
+            """
+            SELECT id FROM paper_runs
             WHERE status = 'running'
               AND COALESCE(last_heartbeat_at, started_at) < ?
+              AND NOT EXISTS (
+                  SELECT 1 FROM session_lease
+                  WHERE session_lease.run_id = paper_runs.id
+              )
             """,
-            (
-                _now(),
-                "Marked interrupted after the session heartbeat expired.",
-                _now(),
-                cutoff,
-            ),
-        )
-        return cursor.rowcount
+            (cutoff,),
+        ).fetchall()
+        for run in orphaned:
+            cursor = connection.execute(
+                """
+                UPDATE paper_runs
+                SET status = 'interrupted', finished_at = ?, detail = ?,
+                    last_heartbeat_at = ?
+                WHERE id = ? AND status = 'running'
+                """,
+                (
+                    now_text,
+                    "Marked interrupted after the legacy heartbeat expired.",
+                    now_text,
+                    run["id"],
+                ),
+            )
+            count += cursor.rowcount
+        return count
 
 
 def set_run_symbols(run_id: int, symbols: list[str]) -> None:
@@ -240,6 +485,20 @@ def latest_run() -> dict[str, Any] | None:
     with _connect() as connection:
         row = connection.execute(
             "SELECT * FROM paper_runs ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+    if row is None:
+        return None
+    result = dict(row)
+    result["symbols"] = json.loads(result.pop("symbols_json"))
+    return result
+
+
+def get_run(run_id: int) -> dict[str, Any] | None:
+    initialize_store()
+    with _connect() as connection:
+        row = connection.execute(
+            "SELECT * FROM paper_runs WHERE id = ?",
+            (run_id,),
         ).fetchone()
     if row is None:
         return None
@@ -328,15 +587,78 @@ def add_trade(
 
 def open_trades(run_id: int | None = None) -> list[dict[str, Any]]:
     initialize_store()
-    query = "SELECT * FROM paper_trades WHERE status = 'open'"
+    query = """
+        SELECT paper_trades.*,
+               position_marks.marked_at,
+               position_marks.price AS mark_price,
+               position_marks.unrealized_pnl,
+               position_marks.risk_to_stop
+        FROM paper_trades
+        LEFT JOIN position_marks ON position_marks.trade_id = paper_trades.id
+        WHERE paper_trades.status = 'open'
+    """
     values: tuple[Any, ...] = ()
     if run_id is not None:
-        query += " AND run_id = ?"
+        query += " AND paper_trades.run_id = ?"
         values = (run_id,)
-    query += " ORDER BY entry_time"
+    query += " ORDER BY paper_trades.entry_time"
     with _connect() as connection:
         rows = connection.execute(query, values).fetchall()
     return [dict(row) for row in rows]
+
+
+def save_position_mark(
+    trade_id: int,
+    marked_at: str,
+    price: float,
+    unrealized_pnl: float,
+    risk_to_stop: float,
+) -> None:
+    with _connect() as connection:
+        connection.execute(
+            """
+            INSERT INTO position_marks (
+                trade_id, marked_at, price, unrealized_pnl, risk_to_stop
+            ) VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(trade_id) DO UPDATE SET
+                marked_at = excluded.marked_at,
+                price = excluded.price,
+                unrealized_pnl = excluded.unrealized_pnl,
+                risk_to_stop = excluded.risk_to_stop
+            """,
+            (trade_id, marked_at, price, unrealized_pnl, risk_to_stop),
+        )
+
+
+def record_equity_snapshot(
+    run_id: int,
+    measured_at: str,
+    equity: float,
+    realized_pnl: float,
+    unrealized_pnl: float,
+    open_risk: float,
+    open_positions: int,
+    unmarked_positions: int,
+) -> None:
+    with _connect() as connection:
+        connection.execute(
+            """
+            INSERT INTO equity_snapshots (
+                run_id, measured_at, equity, realized_pnl, unrealized_pnl,
+                open_risk, open_positions, unmarked_positions
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                run_id,
+                measured_at,
+                equity,
+                realized_pnl,
+                unrealized_pnl,
+                open_risk,
+                open_positions,
+                unmarked_positions,
+            ),
+        )
 
 
 def get_trade(
@@ -356,30 +678,28 @@ def get_trade(
     return dict(row) if row else None
 
 
-def get_trade_by_id(trade_id: int) -> dict[str, Any] | None:
-    with _connect() as connection:
-        row = connection.execute(
-            "SELECT * FROM paper_trades WHERE id = ?",
-            (trade_id,),
-        ).fetchone()
-    return dict(row) if row else None
-
-
 def close_trade(
     trade_id: int,
     exit_time: str,
     exit_price: float,
     reason: str,
     cost_rate: float = 0.001,
-) -> None:
-    entry_price = _get_trade_value(trade_id, "entry_price")
-    quantity = _get_trade_value(trade_id, "quantity")
-    realized_pnl = (
-        (exit_price - float(entry_price)) * int(quantity)
-        - (exit_price + float(entry_price)) * int(quantity) * cost_rate
-    )
+) -> bool:
     with _connect() as connection:
-        connection.execute(
+        connection.execute("BEGIN IMMEDIATE")
+        trade = connection.execute(
+            "SELECT * FROM paper_trades WHERE id = ? AND status = 'open'",
+            (trade_id,),
+        ).fetchone()
+        if trade is None:
+            return False
+        realized_pnl = (
+            (exit_price - float(trade["entry_price"])) * int(trade["quantity"])
+            - (exit_price + float(trade["entry_price"]))
+            * int(trade["quantity"])
+            * cost_rate
+        )
+        cursor = connection.execute(
             """
             UPDATE paper_trades
             SET exit_time = ?, exit_price = ?, realized_pnl = ?,
@@ -394,19 +714,37 @@ def close_trade(
                 trade_id,
             ),
         )
-
-
-def _get_trade_value(trade_id: int, column: str) -> Any:
-    if column not in {"entry_price", "quantity"}:
-        raise ValueError(f"Unsupported paper trade field: {column}")
-    with _connect() as connection:
-        row = connection.execute(
-            f"SELECT {column} FROM paper_trades WHERE id = ?",
+        if cursor.rowcount != 1:
+            return False
+        closed_trade = dict(trade)
+        closed_trade.update(
+            {
+                "exit_time": exit_time,
+                "exit_price": exit_price,
+                "realized_pnl": realized_pnl,
+                "status": "closed",
+                "exit_reason": reason,
+            }
+        )
+        now = _now()
+        connection.execute(
+            """
+            INSERT OR IGNORE INTO memory_outbox (
+                event_key, event_type, payload_json, status, created_at, updated_at
+            ) VALUES (?, 'closed_trade', ?, 'pending', ?, ?)
+            """,
+            (
+                f"closed_trade:{trade_id}",
+                json.dumps(closed_trade),
+                now,
+                now,
+            ),
+        )
+        connection.execute(
+            "DELETE FROM position_marks WHERE trade_id = ?",
             (trade_id,),
-        ).fetchone()
-    if row is None:
-        raise ValueError(f"Unknown paper trade: {trade_id}")
-    return row[column]
+        )
+    return True
 
 
 def trade_report() -> dict[str, Any]:
@@ -441,7 +779,11 @@ def analytics_report(initial_capital: float = 100_000.0) -> dict[str, Any]:
             ORDER BY exit_time, id
             """
         ).fetchall()
+        snapshots = connection.execute(
+            "SELECT * FROM equity_snapshots ORDER BY measured_at, id"
+        ).fetchall()
     trades = [dict(row) for row in rows]
+    equity_history = [dict(row) for row in snapshots]
 
     def summarize(items: list[dict[str, Any]]) -> dict[str, Any]:
         profits = [float(item["realized_pnl"] or 0) for item in items]
@@ -479,6 +821,14 @@ def analytics_report(initial_capital: float = 100_000.0) -> dict[str, Any]:
         equity += float(trade["realized_pnl"] or 0)
         peak = max(peak, equity)
         max_drawdown = max(max_drawdown, peak - equity)
+    mtm_peak = initial_capital
+    max_mtm_drawdown = 0.0
+    for snapshot in equity_history:
+        if snapshot["unmarked_positions"]:
+            continue
+        snapshot_equity = float(snapshot["equity"])
+        mtm_peak = max(mtm_peak, snapshot_equity)
+        max_mtm_drawdown = max(max_mtm_drawdown, mtm_peak - snapshot_equity)
     positive = sum(
         float(trade["realized_pnl"] or 0)
         for trade in trades
@@ -490,6 +840,11 @@ def analytics_report(initial_capital: float = 100_000.0) -> dict[str, Any]:
             for trade in trades
             if float(trade["realized_pnl"] or 0) < 0
         )
+    )
+    latest_snapshot = equity_history[-1] if equity_history else None
+    open_positions = open_trades()
+    realized_pnl = float(
+        sum(float(trade["realized_pnl"] or 0) for trade in trades)
     )
     return {
         **summarize(trades),
@@ -503,6 +858,40 @@ def analytics_report(initial_capital: float = 100_000.0) -> dict[str, Any]:
         "max_drawdown_pct": round(max_drawdown / initial_capital * 100, 2)
         if initial_capital > 0
         else 0.0,
+        "max_drawdown_realized": round(max_drawdown, 2),
+        "max_drawdown_mark_to_market": round(max_mtm_drawdown, 2),
+        "current_equity": (
+            round(float(latest_snapshot["equity"]), 2)
+            if latest_snapshot is not None
+            and not latest_snapshot["unmarked_positions"]
+            else None
+        ),
+        "current_realized_pnl": round(realized_pnl, 2),
+        "current_unrealized_pnl": (
+            round(float(latest_snapshot["unrealized_pnl"]), 2)
+            if latest_snapshot is not None
+            and not latest_snapshot["unmarked_positions"]
+            else None
+        ),
+        "current_open_risk": (
+            round(float(latest_snapshot["open_risk"]), 2)
+            if latest_snapshot is not None
+            and not latest_snapshot["unmarked_positions"]
+            else None
+        ),
+        "current_open_positions": (
+            int(latest_snapshot["open_positions"])
+            if latest_snapshot is not None
+            else len(open_positions)
+        ),
+        "unmarked_positions": (
+            int(latest_snapshot["unmarked_positions"])
+            if latest_snapshot is not None
+            else len(open_positions)
+        ),
+        "equity_snapshot_at": (
+            latest_snapshot["measured_at"] if latest_snapshot is not None else None
+        ),
         "profit_factor": round(positive / negative, 2) if negative else None,
         "by_strategy": by_strategy,
         "by_symbol": by_symbol,
@@ -535,14 +924,123 @@ def export_trades_csv() -> str:
     return output.getvalue()
 
 
-def add_learning_note(category: str, content: str, metadata: dict[str, Any]) -> None:
+def save_daily_learning(
+    run_id: int,
+    session_date: str,
+    content: str,
+) -> None:
+    now = _now()
+    metadata = {"run_id": run_id, "session_date": session_date}
+    payload = {
+        "content": content,
+        "metadata": {
+            "run_id": str(run_id),
+            "session_date": session_date,
+        },
+    }
     with _connect() as connection:
+        connection.execute("BEGIN IMMEDIATE")
         connection.execute(
             """
             INSERT INTO learning_notes (created_at, category, content, metadata_json)
-            VALUES (?, ?, ?, ?)
+            VALUES (?, 'daily_paper_session', ?, ?)
             """,
-            (_now(), category, content, json.dumps(metadata)),
+            (now, content, json.dumps(metadata)),
+        )
+        connection.execute(
+            """
+            INSERT OR IGNORE INTO memory_outbox (
+                event_key, event_type, payload_json, status, created_at, updated_at
+            ) VALUES (?, 'daily_learning', ?, 'pending', ?, ?)
+            """,
+            (f"daily_learning:{run_id}", json.dumps(payload), now, now),
+        )
+
+
+def claim_memory_outbox(limit: int = 20, stale_after_minutes: int = 5) -> list[dict[str, Any]]:
+    if limit < 1:
+        raise ValueError("limit must be positive.")
+    if stale_after_minutes < 1:
+        raise ValueError("stale_after_minutes must be positive.")
+    now = datetime.now(timezone.utc)
+    now_text = now.isoformat()
+    stale_before = (now - timedelta(minutes=stale_after_minutes)).isoformat()
+    with _connect() as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        connection.execute(
+            """
+            UPDATE memory_outbox
+            SET status = 'pending', updated_at = ?
+            WHERE status = 'processing' AND updated_at < ?
+            """,
+            (now_text, stale_before),
+        )
+        rows = connection.execute(
+            """
+            SELECT * FROM memory_outbox
+            WHERE status = 'pending'
+            ORDER BY id
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+        for row in rows:
+            connection.execute(
+                """
+                UPDATE memory_outbox
+                SET status = 'processing', attempts = attempts + 1, updated_at = ?
+                WHERE id = ? AND status = 'pending'
+                """,
+                (now_text, row["id"]),
+            )
+        results = []
+        for row in rows:
+            event = dict(row)
+            event["status"] = "processing"
+            event["attempts"] += 1
+            event["payload"] = json.loads(event.pop("payload_json"))
+            results.append(event)
+    return results
+
+
+def enqueue_memory_event(
+    event_key: str,
+    event_type: str,
+    payload: dict[str, Any],
+) -> None:
+    now = _now()
+    with _connect() as connection:
+        connection.execute(
+            """
+            INSERT OR IGNORE INTO memory_outbox (
+                event_key, event_type, payload_json, status, created_at, updated_at
+            ) VALUES (?, ?, ?, 'pending', ?, ?)
+            """,
+            (event_key, event_type, json.dumps(payload), now, now),
+        )
+
+
+def complete_memory_event(event_id: int) -> None:
+    with _connect() as connection:
+        connection.execute(
+            """
+            UPDATE memory_outbox
+            SET status = 'done', last_error = NULL, updated_at = ?
+            WHERE id = ? AND status = 'processing'
+            """,
+            (_now(), event_id),
+        )
+
+
+def retry_memory_event(event_id: int, error: str) -> None:
+    with _connect() as connection:
+        connection.execute(
+            """
+            UPDATE memory_outbox
+            SET status = 'pending', last_error = ?, updated_at = ?
+            WHERE id = ? AND status = 'processing'
+            """,
+            (error[:1000], _now(), event_id),
         )
 
 

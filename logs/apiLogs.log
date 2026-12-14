@@ -622,3 +622,775 @@
 2026-12-14 11:28:17,661 - Get Historical data V2 response
 2026-12-14 11:28:18,275 - Get Historical data V2 response
 2026-12-14 11:28:18,939 - Get Historical data V2 response
+2026-12-14 11:29:19,813 - Get Historical data V2 response
+2026-12-14 11:29:20,462 - Get Historical data V2 response
+2026-12-14 11:29:21,023 - Get Historical data V2 response
+2026-12-14 11:30:21,658 - Get Historical data V2 response
+2026-12-14 11:30:22,187 - Get Historical data V2 response
+2026-12-14 11:30:22,743 - Get Historical data V2 response
+2026-12-14 11:31:23,348 - Get Historical data V2 response
+2026-12-14 11:31:23,932 - Get Historical data V2 response
+2026-12-14 11:31:24,516 - Get Historical data V2 response
+2026-12-14 11:32:25,926 - Get Historical data V2 response
+2026-12-14 11:32:27,089 - Get Historical data V2 response
+2026-12-14 11:32:28,170 - Get Historical data V2 response
+2026-12-14 11:33:28,856 - Get Historical data V2 response
+2026-12-14 11:33:29,549 - Get Historical data V2 response
+2026-12-14 11:33:30,223 - Get Historical data V2 response
+2026-12-14 11:34:31,011 - Get Historical data V2 response
+2026-12-14 11:34:31,717 - Get Historical data V2 response
+2026-12-14 11:34:32,329 - Get Historical data V2 response
+2026-12-14 11:35:32,986 - Get Historical data V2 response
+2026-12-14 11:35:33,619 - Get Historical data V2 response
+2026-12-14 11:35:34,181 - Get Historical data V2 response
+2026-12-14 11:36:34,891 - Get Historical data V2 response
+2026-12-14 11:36:35,443 - Get Historical data V2 response
+2026-12-14 11:36:36,145 - Get Historical data V2 response
+2026-12-14 11:37:37,095 - Get Historical data V2 response
+2026-12-14 11:37:37,730 - Get Historical data V2 response
+2026-12-14 11:37:38,420 - Get Historical data V2 response
+2026-12-14 11:38:39,198 - Get Historical data V2 response
+2026-12-14 11:38:40,825 - Get Historical data V2 response
+2026-12-14 11:38:41,863 - Get Historical data V2 response
+2026-12-14 11:39:42,904 - Get Historical data V2 response
+2026-12-14 11:39:43,849 - Get Historical data V2 response
+2026-12-14 11:39:45,445 - Get Historical data V2 response
+2026-12-14 11:40:46,563 - Get Historical data V2 response
+2026-12-14 11:40:47,259 - Get Historical data V2 response
+2026-12-14 11:40:48,032 - Get Historical data V2 response
+2026-12-14 11:41:48,859 - Get Historical data V2 response
+2026-12-14 11:41:49,683 - Get Historical data V2 response
+2026-12-14 11:41:50,380 - Get Historical data V2 response
+2026-12-14 11:42:51,312 - Get Historical data V2 response
+2026-12-14 11:42:52,182 - Get Historical data V2 response
+2026-12-14 11:42:53,433 - Get Historical data V2 response
+2026-12-14 11:43:55,305 - Get Historical data V2 response
+2026-12-14 11:43:57,109 - Get Historical data V2 response
+2026-12-14 11:43:58,644 - Get Historical data V2 response
+2026-12-14 11:45:02,740 - Get Historical data V2 response
+2026-12-14 11:45:04,760 - Get Historical data V2 response
+2026-12-14 11:45:07,652 - Get Historical data V2 response
+2026-12-14 11:46:08,845 - Get Historical data V2 response
+2026-12-14 11:46:10,172 - Get Historical data V2 response
+2026-12-14 11:46:11,489 - Get Historical data V2 response
+2026-12-14 11:46:42,802 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ABB', 'isec_stock_code': 'ABB', 'isec_token': '13', 'company name': 'ABB INDIA LIMITED', 'isec_token_level1': '4.1!13', 'isec_token_level2': '4.2!13'}
+2026-12-14 11:46:43,901 - Get Historical data V2 response
+2026-12-14 11:46:52,740 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIENSOL', 'isec_stock_code': 'ADATRA', 'isec_token': '10217', 'company name': 'ADANI ENERGY SOLUTIONS LIMITED', 'isec_token_level1': '4.1!10217', 'isec_token_level2': '4.2!10217'}
+2026-12-14 11:46:54,848 - Get Historical data V2 response
+2026-12-14 11:46:57,379 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIENT', 'isec_stock_code': 'ADAENT', 'isec_token': '25', 'company name': 'ADANI ENTERPRISES LIMITED', 'isec_token_level1': '4.1!25', 'isec_token_level2': '4.2!25'}
+2026-12-14 11:46:58,174 - Get Historical data V2 response
+2026-12-14 11:47:00,649 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIGREEN', 'isec_stock_code': 'ADAGRE', 'isec_token': '3563', 'company name': 'ADANI GREEN ENERGY LTD', 'isec_token_level1': '4.1!3563', 'isec_token_level2': '4.2!3563'}
+2026-12-14 11:47:01,340 - Get Historical data V2 response
+2026-12-14 11:47:03,210 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIPORTS', 'isec_stock_code': 'ADAPOR', 'isec_token': '15083', 'company name': 'ADANI PORT AND SPECIAL ECONO', 'isec_token_level1': '4.1!15083', 'isec_token_level2': '4.2!15083'}
+2026-12-14 11:47:04,777 - Get Historical data V2 response
+2026-12-14 11:47:06,694 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIPOWER', 'isec_stock_code': 'ADAPOW', 'isec_token': '17388', 'company name': 'ADANI POWER LIMITED', 'isec_token_level1': '4.1!17388', 'isec_token_level2': '4.2!17388'}
+2026-12-14 11:47:08,264 - Get Historical data V2 response
+2026-12-14 11:47:10,856 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'AMBUJACEM', 'isec_stock_code': 'AMBCE', 'isec_token': '1270', 'company name': 'AMBUJA CEMENTS LTD', 'isec_token_level1': '4.1!1270', 'isec_token_level2': '4.2!1270'}
+2026-12-14 11:47:11,805 - Get Historical data V2 response
+2026-12-14 11:47:13,680 - Get Historical data V2 response
+2026-12-14 11:47:14,206 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'APOLLOHOSP', 'isec_stock_code': 'APOHOS', 'isec_token': '157', 'company name': 'APOLLO HOSPITALS ENTERPRISES L', 'isec_token_level1': '4.1!157', 'isec_token_level2': '4.2!157'}
+2026-12-14 11:47:15,793 - Get Historical data V2 response
+2026-12-14 11:47:16,204 - Get Historical data V2 response
+2026-12-14 11:47:18,168 - Get Historical data V2 response
+2026-12-14 11:47:18,855 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ASIANPAINT', 'isec_stock_code': 'ASIPAI', 'isec_token': '236', 'company name': 'ASIAN PAINTS INDIA LTD', 'isec_token_level1': '4.1!236', 'isec_token_level2': '4.2!236'}
+2026-12-14 11:47:21,085 - Get Historical data V2 response
+2026-12-14 11:47:23,557 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'AXISBANK', 'isec_stock_code': 'AXIBAN', 'isec_token': '5900', 'company name': 'AXIS BANK LIMITED', 'isec_token_level1': '4.1!5900', 'isec_token_level2': '4.2!5900'}
+2026-12-14 11:47:25,163 - Get Historical data V2 response
+2026-12-14 11:47:27,199 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJ-AUTO', 'isec_stock_code': 'BAAUTO', 'isec_token': '16669', 'company name': 'BAJAJ AUTO LIMITED', 'isec_token_level1': '4.1!16669', 'isec_token_level2': '4.2!16669'}
+2026-12-14 11:47:28,749 - Get Historical data V2 response
+2026-12-14 11:47:30,946 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJFINSV', 'isec_stock_code': 'BAFINS', 'isec_token': '16675', 'company name': 'BAJAJ FINSERV LIMITED', 'isec_token_level1': '4.1!16675', 'isec_token_level2': '4.2!16675'}
+2026-12-14 11:47:31,963 - Get Historical data V2 response
+2026-12-14 11:47:33,899 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJHLDNG', 'isec_stock_code': 'BAJHOL', 'isec_token': '305', 'company name': 'BAJAJ HOLDINGS & INVESTMENT LI', 'isec_token_level1': '4.1!305', 'isec_token_level2': '4.2!305'}
+2026-12-14 11:47:35,883 - Get Historical data V2 response
+2026-12-14 11:47:37,936 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJFINANCE', 'isec_stock_code': 'BAJFI', 'isec_token': '317', 'company name': 'BAJAJ FINANCE LIMITED', 'isec_token_level1': '4.1!317', 'isec_token_level2': '4.2!317'}
+2026-12-14 11:47:39,878 - Get Historical data V2 response
+2026-12-14 11:47:42,093 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BANKBARODA', 'isec_stock_code': 'BANBAR', 'isec_token': '4668', 'company name': 'BANK OF BARODA', 'isec_token_level1': '4.1!4668', 'isec_token_level2': '4.2!4668'}
+2026-12-14 11:47:43,291 - Get Historical data V2 response
+2026-12-14 11:47:45,264 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BEL', 'isec_stock_code': 'BHAELE', 'isec_token': '383', 'company name': 'BHARAT ELECTRONICS LTD', 'isec_token_level1': '4.1!383', 'isec_token_level2': '4.2!383'}
+2026-12-14 11:47:46,200 - Get Historical data V2 response
+2026-12-14 11:47:48,286 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BHARTIARTL', 'isec_stock_code': 'BHAAIR', 'isec_token': '10604', 'company name': 'BHARTI AIRTEL LTD', 'isec_token_level1': '4.1!10604', 'isec_token_level2': '4.2!10604'}
+2026-12-14 11:47:50,533 - Get Historical data V2 response
+2026-12-14 11:47:52,673 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BOSCHLTD', 'isec_stock_code': 'BOSLIM', 'isec_token': '2181', 'company name': 'BOSCH LIMITED', 'isec_token_level1': '4.1!2181', 'isec_token_level2': '4.2!2181'}
+2026-12-14 11:47:53,468 - Get Historical data V2 response
+2026-12-14 11:47:55,907 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BPCL', 'isec_stock_code': 'BHAPET', 'isec_token': '526', 'company name': 'BHARAT PETROLEUM CORPN LTD', 'isec_token_level1': '4.1!526', 'isec_token_level2': '4.2!526'}
+2026-12-14 11:47:57,320 - Get Historical data V2 response
+2026-12-14 11:48:02,034 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BRITANNIA', 'isec_stock_code': 'BRIIND', 'isec_token': '547', 'company name': 'BRITANNIA INDUSTRIES LTD', 'isec_token_level1': '4.1!547', 'isec_token_level2': '4.2!547'}
+2026-12-14 11:48:03,956 - Get Historical data V2 response
+2026-12-14 11:48:06,950 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BSE', 'isec_stock_code': 'BSE', 'isec_token': '19585', 'company name': 'BSE LIMITED', 'isec_token_level1': '4.1!19585', 'isec_token_level2': '4.2!19585'}
+2026-12-14 11:48:08,572 - Get Historical data V2 response
+2026-12-14 11:48:11,170 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CANBK', 'isec_stock_code': 'CANBAN', 'isec_token': '10794', 'company name': 'CANARA BANK', 'isec_token_level1': '4.1!10794', 'isec_token_level2': '4.2!10794'}
+2026-12-14 11:48:12,518 - Get Historical data V2 response
+2026-12-14 11:48:15,082 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CGPOWER', 'isec_stock_code': 'CROGRE', 'isec_token': '760', 'company name': 'CG POWER AND IND SOLUTIONS LTD', 'isec_token_level1': '4.1!760', 'isec_token_level2': '4.2!760'}
+2026-12-14 11:48:18,727 - Get Historical data V2 response
+2026-12-14 11:48:20,462 - Get Historical data V2 response
+2026-12-14 11:48:20,986 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CHOLAFIN 4177 CHOLAFIN', 'isec_stock_code': 'CHON44', 'isec_token': '19257 4177 685', 'company name': 'CHOLAMANDALAM IN & FIN CO 4177 CHOLAMANDALAM INVESTMENT AND F', 'isec_token_level1': '4.1!19257 4177 685', 'isec_token_level2': '4.2!19257 4177 685'}
+2026-12-14 11:48:21,978 - Get Historical data V2 response
+2026-12-14 11:48:22,094 - Get Historical data V2 response
+2026-12-14 11:48:23,438 - Get Historical data V2 response
+2026-12-14 11:48:23,905 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CIPLA', 'isec_stock_code': 'CIPLA', 'isec_token': '694', 'company name': 'CIPLA LIMITED', 'isec_token_level1': '4.1!694', 'isec_token_level2': '4.2!694'}
+2026-12-14 11:48:25,398 - Get Historical data V2 response
+2026-12-14 11:48:27,924 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'COALINDIA', 'isec_stock_code': 'COALIN', 'isec_token': '20374', 'company name': 'COAL INDIA LIMITED', 'isec_token_level1': '4.1!20374', 'isec_token_level2': '4.2!20374'}
+2026-12-14 11:48:30,720 - Get Historical data V2 response
+2026-12-14 11:48:38,337 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CUMMINSIND', 'isec_stock_code': 'CUMIND', 'isec_token': '1901', 'company name': 'CUMMINS INDIA LTD', 'isec_token_level1': '4.1!1901', 'isec_token_level2': '4.2!1901'}
+2026-12-14 11:48:43,301 - Get Historical data V2 response
+2026-12-14 11:48:49,903 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DIVISLAB', 'isec_stock_code': 'DIVLAB', 'isec_token': '10940', 'company name': 'DIVIS LABORATORIES LIMITED', 'isec_token_level1': '4.1!10940', 'isec_token_level2': '4.2!10940'}
+2026-12-14 11:48:53,650 - Get Historical data V2 response
+2026-12-14 11:48:56,339 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DLF', 'isec_stock_code': 'DLFLIM', 'isec_token': '14732', 'company name': 'DLF LIMITED', 'isec_token_level1': '4.1!14732', 'isec_token_level2': '4.2!14732'}
+2026-12-14 11:48:58,881 - Get Historical data V2 response
+2026-12-14 11:49:01,488 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DMART', 'isec_stock_code': 'AVESUP', 'isec_token': '19913', 'company name': 'AVENUE SUPERMARTS LTD DMART', 'isec_token_level1': '4.1!19913', 'isec_token_level2': '4.2!19913'}
+2026-12-14 11:49:02,983 - Get Historical data V2 response
+2026-12-14 11:49:05,752 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DRREDDY', 'isec_stock_code': 'DRREDD', 'isec_token': '881', 'company name': 'DR REDDYS LABORATORIES LTD', 'isec_token_level1': '4.1!881', 'isec_token_level2': '4.2!881'}
+2026-12-14 11:49:06,987 - Get Historical data V2 response
+2026-12-14 11:49:09,277 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'EICHERMOT', 'isec_stock_code': 'EICMOT', 'isec_token': '910', 'company name': 'EICHER MOTORS LTD', 'isec_token_level1': '4.1!910', 'isec_token_level2': '4.2!910'}
+2026-12-14 11:49:10,394 - Get Historical data V2 response
+2026-12-14 11:49:12,060 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ENRIN', 'isec_stock_code': 'SIEENE', 'isec_token': '756871', 'company name': 'SIEMENS ENERGY INDIA LIMITED', 'isec_token_level1': '4.1!756871', 'isec_token_level2': '4.2!756871'}
+2026-12-14 11:49:13,084 - Get Historical data V2 response
+2026-12-14 11:49:15,206 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ETERNAL', 'isec_stock_code': 'ZOMLIM', 'isec_token': '5097', 'company name': 'ETERNAL LIMITED', 'isec_token_level1': '4.1!5097', 'isec_token_level2': '4.2!5097'}
+2026-12-14 11:49:16,222 - Get Historical data V2 response
+2026-12-14 11:49:18,735 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GAIL', 'isec_stock_code': 'GAIL', 'isec_token': '4717', 'company name': 'GAIL (INDIA) LIMITED', 'isec_token_level1': '4.1!4717', 'isec_token_level2': '4.2!4717'}
+2026-12-14 11:49:20,286 - Get Historical data V2 response
+2026-12-14 11:49:22,373 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GODREJCP', 'isec_stock_code': 'GODCON', 'isec_token': '10099', 'company name': 'GODREJ CONSUMER PRODUCTS LTD', 'isec_token_level1': '4.1!10099', 'isec_token_level2': '4.2!10099'}
+2026-12-14 11:49:23,431 - Get Historical data V2 response
+2026-12-14 11:49:25,800 - Get Historical data V2 response
+2026-12-14 11:49:25,843 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GRASIM', 'isec_stock_code': 'GRASIM', 'isec_token': '1232', 'company name': 'GRASIM INDUSTRIES LIMITED', 'isec_token_level1': '4.1!1232', 'isec_token_level2': '4.2!1232'}
+2026-12-14 11:49:27,214 - Get Historical data V2 response
+2026-12-14 11:49:27,915 - Get Historical data V2 response
+2026-12-14 11:49:30,170 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HAL', 'isec_stock_code': 'HINAER', 'isec_token': '2303', 'company name': 'HINDUSTAN AERONAUTICS LIMITED', 'isec_token_level1': '4.1!2303', 'isec_token_level2': '4.2!2303'}
+2026-12-14 11:49:31,415 - Get Historical data V2 response
+2026-12-14 11:49:32,376 - Get Historical data V2 response
+2026-12-14 11:49:34,555 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HCLTECH', 'isec_stock_code': 'HCLTEC', 'isec_token': '7229', 'company name': 'HCL TECHNOLOGIES LIMITED', 'isec_token_level1': '4.1!7229', 'isec_token_level2': '4.2!7229'}
+2026-12-14 11:49:35,809 - Get Historical data V2 response
+2026-12-14 11:49:38,126 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCAMC', 'isec_stock_code': 'HDFAMC', 'isec_token': '4244', 'company name': 'HDFC ASSET MANAGEMENT CO LTD', 'isec_token_level1': '4.1!4244', 'isec_token_level2': '4.2!4244'}
+2026-12-14 11:49:39,938 - Get Historical data V2 response
+2026-12-14 11:49:41,775 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCBANK 1461 HDFCBANK', 'isec_stock_code': 'HDFBAN', 'isec_token': '1333 1461 17320', 'company name': 'HDFC BANK LIMITED 1461 HDFC BANK WARRANT AUG 23', 'isec_token_level1': '4.1!1333 1461 17320', 'isec_token_level2': '4.2!1333 1461 17320'}
+2026-12-14 11:49:43,234 - Get Historical data V2 response
+2026-12-14 11:49:45,523 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCLIFE', 'isec_stock_code': 'HDFSTA', 'isec_token': '467', 'company name': 'HDFC LIFE INSURANCE COM LTD', 'isec_token_level1': '4.1!467', 'isec_token_level2': '4.2!467'}
+2026-12-14 11:49:46,983 - Get Historical data V2 response
+2026-12-14 11:49:48,836 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDALCO', 'isec_stock_code': 'HINDAL', 'isec_token': '1363', 'company name': 'HINDALCO INDUSTRIES LIMITED', 'isec_token_level1': '4.1!1363', 'isec_token_level2': '4.2!1363'}
+2026-12-14 11:49:50,201 - Get Historical data V2 response
+2026-12-14 11:49:52,162 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDUNILVR', 'isec_stock_code': 'HINLEV', 'isec_token': '1394', 'company name': 'HINDUSTAN UNILEVER LIMITED', 'isec_token_level1': '4.1!1394', 'isec_token_level2': '4.2!1394'}
+2026-12-14 11:49:53,448 - Get Historical data V2 response
+2026-12-14 11:49:55,689 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDZINC', 'isec_stock_code': 'HINZIN', 'isec_token': '1424', 'company name': 'HINDUSTAN ZINC LTD', 'isec_token_level1': '4.1!1424', 'isec_token_level2': '4.2!1424'}
+2026-12-14 11:49:58,475 - Get Historical data V2 response
+2026-12-14 11:50:01,898 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HYUNDAI', 'isec_stock_code': 'HYUMOT', 'isec_token': '25844', 'company name': 'HYUNDAI MOTOR INDIA LIMITED', 'isec_token_level1': '4.1!25844', 'isec_token_level2': '4.2!25844'}
+2026-12-14 11:50:03,905 - Get Historical data V2 response
+2026-12-14 11:50:05,639 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ICICIBANK', 'isec_stock_code': 'ICIBAN', 'isec_token': '4963', 'company name': 'ICICI BANK LIMITED', 'isec_token_level1': '4.1!4963', 'isec_token_level2': '4.2!4963'}
+2026-12-14 11:50:06,874 - Get Historical data V2 response
+2026-12-14 11:50:09,439 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IDEA', 'isec_stock_code': 'IDECEL', 'isec_token': '14366', 'company name': 'VODAFONE IDEA LIMITED', 'isec_token_level1': '4.1!14366', 'isec_token_level2': '4.2!14366'}
+2026-12-14 11:50:10,993 - Get Historical data V2 response
+2026-12-14 11:50:13,174 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'INDIGO', 'isec_stock_code': 'INTAVI', 'isec_token': '11195', 'company name': 'INTERGLOBE AVIATION LIMITED', 'isec_token_level1': '4.1!11195', 'isec_token_level2': '4.2!11195'}
+2026-12-14 11:50:15,072 - Get Historical data V2 response
+2026-12-14 11:50:17,396 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'INFY', 'isec_stock_code': 'INFTEC', 'isec_token': '1594', 'company name': 'INFOSYS LTD', 'isec_token_level1': '4.1!1594', 'isec_token_level2': '4.2!1594'}
+2026-12-14 11:50:18,626 - Get Historical data V2 response
+2026-12-14 11:50:20,327 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IOC', 'isec_stock_code': 'INDOIL', 'isec_token': '1624', 'company name': 'INDIAN OIL CORPORATION LIMITED', 'isec_token_level1': '4.1!1624', 'isec_token_level2': '4.2!1624'}
+2026-12-14 11:50:21,375 - Get Historical data V2 response
+2026-12-14 11:50:23,523 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IRFC', 'isec_stock_code': 'INDR', 'isec_token': '2029', 'company name': 'INDIAN RAILWAY FIN CORP LTD', 'isec_token_level1': '4.1!2029', 'isec_token_level2': '4.2!2029'}
+2026-12-14 11:50:25,134 - Get Historical data V2 response
+2026-12-14 11:50:27,312 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ITC', 'isec_stock_code': 'ITC', 'isec_token': '1660', 'company name': 'ITC LIMITED', 'isec_token_level1': '4.1!1660', 'isec_token_level2': '4.2!1660'}
+2026-12-14 11:50:28,458 - Get Historical data V2 response
+2026-12-14 11:50:30,490 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JINDALSTEL', 'isec_stock_code': 'JINSP', 'isec_token': '6733', 'company name': 'JINDAL STEEL LIMITED', 'isec_token_level1': '4.1!6733', 'isec_token_level2': '4.2!6733'}
+2026-12-14 11:50:31,342 - Get Historical data V2 response
+2026-12-14 11:50:32,802 - Get Historical data V2 response
+2026-12-14 11:50:33,402 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JIOFIN', 'isec_stock_code': 'JIOFIN', 'isec_token': '18143', 'company name': 'JIO FINANCIAL SERVICES LIMITED', 'isec_token_level1': '4.1!18143', 'isec_token_level2': '4.2!18143'}
+2026-12-14 11:50:35,184 - Get Historical data V2 response
+2026-12-14 11:50:35,237 - Get Historical data V2 response
+2026-12-14 11:50:37,286 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JSWSTEEL', 'isec_stock_code': 'JSWSTE', 'isec_token': '11723', 'company name': 'JSW STEEL LIMITED', 'isec_token_level1': '4.1!11723', 'isec_token_level2': '4.2!11723'}
+2026-12-14 11:50:37,364 - Get Historical data V2 response
+2026-12-14 11:50:38,442 - Get Historical data V2 response
+2026-12-14 11:50:41,159 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'KOTAKBANK', 'isec_stock_code': 'KOTMAH', 'isec_token': '1922', 'company name': 'KOTAK MAHINDRA BANK LTD', 'isec_token_level1': '4.1!1922', 'isec_token_level2': '4.2!1922'}
+2026-12-14 11:50:42,168 - Get Historical data V2 response
+2026-12-14 11:50:44,664 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'LT', 'isec_stock_code': 'LARTOU', 'isec_token': '11483', 'company name': 'LARSEN AND TOUBRO LIMITED', 'isec_token_level1': '4.1!11483', 'isec_token_level2': '4.2!11483'}
+2026-12-14 11:50:45,865 - Get Historical data V2 response
+2026-12-14 11:50:47,813 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'LTM', 'isec_stock_code': 'LTINFO', 'isec_token': '17818', 'company name': 'LTM LIMITED', 'isec_token_level1': '4.1!17818', 'isec_token_level2': '4.2!17818'}
+2026-12-14 11:50:48,833 - Get Historical data V2 response
+2026-12-14 11:50:50,563 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'M&M', 'isec_stock_code': 'MAHMAH', 'isec_token': '2031', 'company name': 'MAHINDRA & MAHINDRA LIMITED', 'isec_token_level1': '4.1!2031', 'isec_token_level2': '4.2!2031'}
+2026-12-14 11:50:51,643 - Get Historical data V2 response
+2026-12-14 11:50:53,527 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MARUTI', 'isec_stock_code': 'MARUTI', 'isec_token': '10999', 'company name': 'MARUTI SUZUKI INDIA LTD', 'isec_token_level1': '4.1!10999', 'isec_token_level2': '4.2!10999'}
+2026-12-14 11:50:54,770 - Get Historical data V2 response
+2026-12-14 11:50:57,467 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MAXHEALTH', 'isec_stock_code': 'MAXHEA', 'isec_token': '22377', 'company name': 'MAX HEALTHCARE INSTITUTE LTD', 'isec_token_level1': '4.1!22377', 'isec_token_level2': '4.2!22377'}
+2026-12-14 11:50:59,216 - Get Historical data V2 response
+2026-12-14 11:51:02,520 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MAZDOCK', 'isec_stock_code': 'MAZDOC', 'isec_token': '509', 'company name': 'MAZAGON DOCK SHIPBUILDERS LTD', 'isec_token_level1': '4.1!509', 'isec_token_level2': '4.2!509'}
+2026-12-14 11:51:05,018 - Get Historical data V2 response
+2026-12-14 11:51:07,935 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MOTHERSON', 'isec_stock_code': 'MOTSUM', 'isec_token': '4204', 'company name': 'SAMVARDHANA MOTHERSON INT LTD', 'isec_token_level1': '4.1!4204', 'isec_token_level2': '4.2!4204'}
+2026-12-14 11:51:09,173 - Get Historical data V2 response
+2026-12-14 11:51:11,584 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MUTHOOTFIN', 'isec_stock_code': 'MUTFIN', 'isec_token': '23650', 'company name': 'MUTHOOT FINANCE LIMITED', 'isec_token_level1': '4.1!23650', 'isec_token_level2': '4.2!23650'}
+2026-12-14 11:51:13,304 - Get Historical data V2 response
+2026-12-14 11:51:15,876 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'NESTLEIND', 'isec_stock_code': 'NESIND', 'isec_token': '17963', 'company name': 'NESTLE INDIA LIMITED', 'isec_token_level1': '4.1!17963', 'isec_token_level2': '4.2!17963'}
+2026-12-14 11:51:17,066 - Get Historical data V2 response
+2026-12-14 11:51:19,182 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'NTPC', 'isec_stock_code': 'NTPC', 'isec_token': '11630', 'company name': 'NTPC LIMITED', 'isec_token_level1': '4.1!11630', 'isec_token_level2': '4.2!11630'}
+2026-12-14 11:51:20,612 - Get Historical data V2 response
+2026-12-14 11:51:22,709 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ONGC', 'isec_stock_code': 'ONGC', 'isec_token': '2475', 'company name': 'OIL AND NATURAL GAS CORPORATIO', 'isec_token_level1': '4.1!2475', 'isec_token_level2': '4.2!2475'}
+2026-12-14 11:51:23,696 - Get Historical data V2 response
+2026-12-14 11:51:26,091 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PFC', 'isec_stock_code': 'POWFIN', 'isec_token': '14299', 'company name': 'POWER FINANCE CORPORATION LTD', 'isec_token_level1': '4.1!14299', 'isec_token_level2': '4.2!14299'}
+2026-12-14 11:51:27,524 - Get Historical data V2 response
+2026-12-14 11:51:30,222 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PIDILITIND', 'isec_stock_code': 'PIDIND', 'isec_token': '2664', 'company name': 'PIDILITE INDUSTRIES LTD', 'isec_token_level1': '4.1!2664', 'isec_token_level2': '4.2!2664'}
+2026-12-14 11:51:31,929 - Get Historical data V2 response
+2026-12-14 11:51:33,861 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PNB', 'isec_stock_code': 'PUNBAN', 'isec_token': '10666', 'company name': 'PUNJAB NATIONAL BANK', 'isec_token_level1': '4.1!10666', 'isec_token_level2': '4.2!10666'}
+2026-12-14 11:51:35,938 - Get Historical data V2 response
+2026-12-14 11:51:37,836 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POLYCAB', 'isec_stock_code': 'POLI', 'isec_token': '9590', 'company name': 'POLYCAB INDIA LIMITED', 'isec_token_level1': '4.1!9590', 'isec_token_level2': '4.2!9590'}
+2026-12-14 11:51:38,908 - Get Historical data V2 response
+2026-12-14 11:51:39,027 - Get Historical data V2 response
+2026-12-14 11:51:40,369 - Get Historical data V2 response
+2026-12-14 11:51:40,853 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POWERGRID', 'isec_stock_code': 'POWGRI', 'isec_token': '14977', 'company name': 'POWER GRID CORPORATION OF INDI', 'isec_token_level1': '4.1!14977', 'isec_token_level2': '4.2!14977'}
+2026-12-14 11:51:42,330 - Get Historical data V2 response
+2026-12-14 11:51:42,400 - Get Historical data V2 response
+2026-12-14 11:51:44,028 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POWERINDIA', 'isec_stock_code': 'ABBPOW', 'isec_token': '18457', 'company name': 'HITACHI ENERGY INDIA LIMITED', 'isec_token_level1': '4.1!18457', 'isec_token_level2': '4.2!18457'}
+2026-12-14 11:51:44,862 - Get Historical data V2 response
+2026-12-14 11:51:46,593 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'RELIANCE', 'isec_stock_code': 'RELIND', 'isec_token': '2885', 'company name': 'RELIANCE INDUSTRIES', 'isec_token_level1': '4.1!2885', 'isec_token_level2': '4.2!2885'}
+2026-12-14 11:51:47,310 - Get Historical data V2 response
+2026-12-14 11:51:49,051 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SBILIFE', 'isec_stock_code': 'SBILIF', 'isec_token': '21808', 'company name': 'SBI LIFE INSURANCE COMPANY LTD', 'isec_token_level1': '4.1!21808', 'isec_token_level2': '4.2!21808'}
+2026-12-14 11:51:50,020 - Get Historical data V2 response
+2026-12-14 11:51:51,958 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SBIN', 'isec_stock_code': 'STABAN', 'isec_token': '3045', 'company name': 'STATE BANK OF INDIA', 'isec_token_level1': '4.1!3045', 'isec_token_level2': '4.2!3045'}
+2026-12-14 11:51:53,598 - Get Historical data V2 response
+2026-12-14 11:51:56,852 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SHRIRAMFIN', 'isec_stock_code': 'SHRTRA', 'isec_token': '4306', 'company name': 'SHRIRAM FINANCE LIMITED', 'isec_token_level1': '4.1!4306', 'isec_token_level2': '4.2!4306'}
+2026-12-14 11:51:58,035 - Get Historical data V2 response
+2026-12-14 11:52:00,257 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SIEMENS', 'isec_stock_code': 'SIEMEN', 'isec_token': '3150', 'company name': 'SIEMENS LTD', 'isec_token_level1': '4.1!3150', 'isec_token_level2': '4.2!3150'}
+2026-12-14 11:52:01,148 - Get Historical data V2 response
+2026-12-14 11:52:04,261 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SOLARINDS', 'isec_stock_code': 'SOLIN', 'isec_token': '13332', 'company name': 'SOLAR INDUSTRIES INDIA LIMITED', 'isec_token_level1': '4.1!13332', 'isec_token_level2': '4.2!13332'}
+2026-12-14 11:52:05,672 - Get Historical data V2 response
+2026-12-14 11:52:07,696 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SUNPHARMA', 'isec_stock_code': 'SUNPHA', 'isec_token': '3351', 'company name': 'SUN PHARMACEUTICAL INDUSTRIES', 'isec_token_level1': '4.1!3351', 'isec_token_level2': '4.2!3351'}
+2026-12-14 11:52:08,571 - Get Historical data V2 response
+2026-12-14 11:52:10,759 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATACAP', 'isec_stock_code': 'TATCAP', 'isec_token': '759265', 'company name': 'TATA CAPITAL LIMITED', 'isec_token_level1': '4.1!759265', 'isec_token_level2': '4.2!759265'}
+2026-12-14 11:52:11,908 - Get Historical data V2 response
+2026-12-14 11:52:14,334 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATACONSUM', 'isec_stock_code': 'TATGLO', 'isec_token': '3432', 'company name': 'TATA CONSUMER PRODUCTS LIMITED', 'isec_token_level1': '4.1!3432', 'isec_token_level2': '4.2!3432'}
+2026-12-14 11:52:15,170 - Get Historical data V2 response
+2026-12-14 11:52:16,922 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATAPOWER', 'isec_stock_code': 'TATPOW', 'isec_token': '3426', 'company name': 'TATA POWER CO LTD', 'isec_token_level1': '4.1!3426', 'isec_token_level2': '4.2!3426'}
+2026-12-14 11:52:17,801 - Get Historical data V2 response
+2026-12-14 11:52:19,759 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATASTEEL', 'isec_stock_code': 'TATSTE', 'isec_token': '3499', 'company name': 'TATA STEEL LIMITED', 'isec_token_level1': '4.1!3499', 'isec_token_level2': '4.2!3499'}
+2026-12-14 11:52:20,826 - Get Historical data V2 response
+2026-12-14 11:52:22,809 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TCS', 'isec_stock_code': 'TCS', 'isec_token': '11536', 'company name': 'TATA CONSULTANCY SERVICES LTD', 'isec_token_level1': '4.1!11536', 'isec_token_level2': '4.2!11536'}
+2026-12-14 11:52:25,626 - Get Historical data V2 response
+2026-12-14 11:52:27,597 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TECHM', 'isec_stock_code': 'TECMAH', 'isec_token': '13538', 'company name': 'TECH MAHINDRA LIMITED', 'isec_token_level1': '4.1!13538', 'isec_token_level2': '4.2!13538'}
+2026-12-14 11:52:28,322 - Get Historical data V2 response
+2026-12-14 11:52:30,230 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TITAN', 'isec_stock_code': 'TITIND', 'isec_token': '3506', 'company name': 'TITAN COMPANY LIMITED', 'isec_token_level1': '4.1!3506', 'isec_token_level2': '4.2!3506'}
+2026-12-14 11:52:31,034 - Get Historical data V2 response
+2026-12-14 11:52:32,732 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TMCV', 'isec_stock_code': 'TATCOV', 'isec_token': '759782', 'company name': 'TATA MOTORS LIMITED', 'isec_token_level1': '4.1!759782', 'isec_token_level2': '4.2!759782'}
+2026-12-14 11:52:33,563 - Get Historical data V2 response
+2026-12-14 11:52:35,603 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TMPV', 'isec_stock_code': 'TATMOT', 'isec_token': '3456', 'company name': 'TATA MOTORS PAX VEHICLES LTD', 'isec_token_level1': '4.1!3456', 'isec_token_level2': '4.2!3456'}
+2026-12-14 11:52:36,504 - Get Historical data V2 response
+2026-12-14 11:52:38,265 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TORNTPHARM', 'isec_stock_code': 'TORPHA', 'isec_token': '3518', 'company name': 'TORRENT PHARMACEUTICALS LTD', 'isec_token_level1': '4.1!3518', 'isec_token_level2': '4.2!3518'}
+2026-12-14 11:52:39,398 - Get Historical data V2 response
+2026-12-14 11:52:41,189 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TRENT', 'isec_stock_code': 'TRENT', 'isec_token': '1964', 'company name': 'TRENT LTD', 'isec_token_level1': '4.1!1964', 'isec_token_level2': '4.2!1964'}
+2026-12-14 11:52:42,339 - Get Historical data V2 response
+2026-12-14 11:52:44,374 - Get Historical data V2 response
+2026-12-14 11:52:44,974 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TVSMOTOR', 'isec_stock_code': 'TVSMOT', 'isec_token': '8479', 'company name': 'TVS MOTOR COMPANY LIMITED', 'isec_token_level1': '4.1!8479', 'isec_token_level2': '4.2!8479'}
+2026-12-14 11:52:46,330 - Get Historical data V2 response
+2026-12-14 11:52:46,355 - Get Historical data V2 response
+2026-12-14 11:52:47,587 - Get Historical data V2 response
+2026-12-14 11:52:48,194 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ULTRACEMCO', 'isec_stock_code': 'ULTCEM', 'isec_token': '11532', 'company name': 'ULTRATECH CEMENT LIMITED', 'isec_token_level1': '4.1!11532', 'isec_token_level2': '4.2!11532'}
+2026-12-14 11:52:49,212 - Get Historical data V2 response
+2026-12-14 11:52:51,036 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'UNIONBANK', 'isec_stock_code': 'UNIBAN', 'isec_token': '10753', 'company name': 'UNION BANK OF INDIA', 'isec_token_level1': '4.1!10753', 'isec_token_level2': '4.2!10753'}
+2026-12-14 11:52:51,733 - Get Historical data V2 response
+2026-12-14 11:52:53,474 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VAML', 'isec_stock_code': 'VEDALU', 'isec_token': '750174', 'company name': 'VEDANTA ALUMINIUM METAL LTD', 'isec_token_level1': '4.1!750174', 'isec_token_level2': '4.2!750174'}
+2026-12-14 11:52:54,322 - Get Historical data V2 response
+2026-12-14 11:52:56,056 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VBL', 'isec_stock_code': 'VARBEV', 'isec_token': '18921', 'company name': 'VARUN BEVERAGES LIMITED', 'isec_token_level1': '4.1!18921', 'isec_token_level2': '4.2!18921'}
+2026-12-14 11:52:56,861 - Get Historical data V2 response
+2026-12-14 11:52:58,736 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VEDL', 'isec_stock_code': 'VEDLIM', 'isec_token': '3063', 'company name': 'VEDANTA LIMITED', 'isec_token_level1': '4.1!3063', 'isec_token_level2': '4.2!3063'}
+2026-12-14 11:52:59,878 - Get Historical data V2 response
+2026-12-14 11:53:01,825 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'WIPRO', 'isec_stock_code': 'WIPRO', 'isec_token': '3787', 'company name': 'WIPRO LTD', 'isec_token_level1': '4.1!3787', 'isec_token_level2': '4.2!3787'}
+2026-12-14 11:53:02,580 - Get Historical data V2 response
+2026-12-14 11:53:05,398 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ZYDUSLIFE', 'isec_stock_code': 'CADHEA', 'isec_token': '7929', 'company name': 'ZYDUS LIFESCIENCES LIMITED', 'isec_token_level1': '4.1!7929', 'isec_token_level2': '4.2!7929'}
+2026-12-14 11:53:06,654 - Get Historical data V2 response
+2026-12-14 11:53:49,081 - Get Historical data V2 response
+2026-12-14 11:53:50,108 - Get Historical data V2 response
+2026-12-14 11:53:51,997 - Get Historical data V2 response
+2026-12-14 12:19:50,631 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ABB', 'isec_stock_code': 'ABB', 'isec_token': '13', 'company name': 'ABB INDIA LIMITED', 'isec_token_level1': '4.1!13', 'isec_token_level2': '4.2!13'}
+2026-12-14 12:19:51,094 - Get Historical data V2 response
+2026-12-14 12:19:52,366 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIENSOL', 'isec_stock_code': 'ADATRA', 'isec_token': '10217', 'company name': 'ADANI ENERGY SOLUTIONS LIMITED', 'isec_token_level1': '4.1!10217', 'isec_token_level2': '4.2!10217'}
+2026-12-14 12:19:52,765 - Get Historical data V2 response
+2026-12-14 12:19:54,066 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIENT', 'isec_stock_code': 'ADAENT', 'isec_token': '25', 'company name': 'ADANI ENTERPRISES LIMITED', 'isec_token_level1': '4.1!25', 'isec_token_level2': '4.2!25'}
+2026-12-14 12:19:54,492 - Get Historical data V2 response
+2026-12-14 12:19:55,763 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIGREEN', 'isec_stock_code': 'ADAGRE', 'isec_token': '3563', 'company name': 'ADANI GREEN ENERGY LTD', 'isec_token_level1': '4.1!3563', 'isec_token_level2': '4.2!3563'}
+2026-12-14 12:19:56,172 - Get Historical data V2 response
+2026-12-14 12:19:57,441 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIPORTS', 'isec_stock_code': 'ADAPOR', 'isec_token': '15083', 'company name': 'ADANI PORT AND SPECIAL ECONO', 'isec_token_level1': '4.1!15083', 'isec_token_level2': '4.2!15083'}
+2026-12-14 12:19:57,844 - Get Historical data V2 response
+2026-12-14 12:19:59,146 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIPOWER', 'isec_stock_code': 'ADAPOW', 'isec_token': '17388', 'company name': 'ADANI POWER LIMITED', 'isec_token_level1': '4.1!17388', 'isec_token_level2': '4.2!17388'}
+2026-12-14 12:19:59,548 - Get Historical data V2 response
+2026-12-14 12:20:00,882 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'AMBUJACEM', 'isec_stock_code': 'AMBCE', 'isec_token': '1270', 'company name': 'AMBUJA CEMENTS LTD', 'isec_token_level1': '4.1!1270', 'isec_token_level2': '4.2!1270'}
+2026-12-14 12:20:01,292 - Get Historical data V2 response
+2026-12-14 12:20:02,583 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'APOLLOHOSP', 'isec_stock_code': 'APOHOS', 'isec_token': '157', 'company name': 'APOLLO HOSPITALS ENTERPRISES L', 'isec_token_level1': '4.1!157', 'isec_token_level2': '4.2!157'}
+2026-12-14 12:20:03,015 - Get Historical data V2 response
+2026-12-14 12:20:04,318 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ASIANPAINT', 'isec_stock_code': 'ASIPAI', 'isec_token': '236', 'company name': 'ASIAN PAINTS INDIA LTD', 'isec_token_level1': '4.1!236', 'isec_token_level2': '4.2!236'}
+2026-12-14 12:20:04,765 - Get Historical data V2 response
+2026-12-14 12:20:06,056 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'AXISBANK', 'isec_stock_code': 'AXIBAN', 'isec_token': '5900', 'company name': 'AXIS BANK LIMITED', 'isec_token_level1': '4.1!5900', 'isec_token_level2': '4.2!5900'}
+2026-12-14 12:20:06,582 - Get Historical data V2 response
+2026-12-14 12:20:07,926 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJ-AUTO', 'isec_stock_code': 'BAAUTO', 'isec_token': '16669', 'company name': 'BAJAJ AUTO LIMITED', 'isec_token_level1': '4.1!16669', 'isec_token_level2': '4.2!16669'}
+2026-12-14 12:20:08,379 - Get Historical data V2 response
+2026-12-14 12:20:09,703 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJFINSV', 'isec_stock_code': 'BAFINS', 'isec_token': '16675', 'company name': 'BAJAJ FINSERV LIMITED', 'isec_token_level1': '4.1!16675', 'isec_token_level2': '4.2!16675'}
+2026-12-14 12:20:10,197 - Get Historical data V2 response
+2026-12-14 12:20:11,678 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJHLDNG', 'isec_stock_code': 'BAJHOL', 'isec_token': '305', 'company name': 'BAJAJ HOLDINGS & INVESTMENT LI', 'isec_token_level1': '4.1!305', 'isec_token_level2': '4.2!305'}
+2026-12-14 12:20:12,162 - Get Historical data V2 response
+2026-12-14 12:20:13,477 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJFINANCE', 'isec_stock_code': 'BAJFI', 'isec_token': '317', 'company name': 'BAJAJ FINANCE LIMITED', 'isec_token_level1': '4.1!317', 'isec_token_level2': '4.2!317'}
+2026-12-14 12:20:14,069 - Get Historical data V2 response
+2026-12-14 12:20:15,361 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BANKBARODA', 'isec_stock_code': 'BANBAR', 'isec_token': '4668', 'company name': 'BANK OF BARODA', 'isec_token_level1': '4.1!4668', 'isec_token_level2': '4.2!4668'}
+2026-12-14 12:20:15,931 - Get Historical data V2 response
+2026-12-14 12:20:17,213 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BEL', 'isec_stock_code': 'BHAELE', 'isec_token': '383', 'company name': 'BHARAT ELECTRONICS LTD', 'isec_token_level1': '4.1!383', 'isec_token_level2': '4.2!383'}
+2026-12-14 12:20:17,662 - Get Historical data V2 response
+2026-12-14 12:20:19,165 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BHARTIARTL', 'isec_stock_code': 'BHAAIR', 'isec_token': '10604', 'company name': 'BHARTI AIRTEL LTD', 'isec_token_level1': '4.1!10604', 'isec_token_level2': '4.2!10604'}
+2026-12-14 12:20:19,848 - Get Historical data V2 response
+2026-12-14 12:20:21,155 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BOSCHLTD', 'isec_stock_code': 'BOSLIM', 'isec_token': '2181', 'company name': 'BOSCH LIMITED', 'isec_token_level1': '4.1!2181', 'isec_token_level2': '4.2!2181'}
+2026-12-14 12:20:21,775 - Get Historical data V2 response
+2026-12-14 12:20:23,098 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BPCL', 'isec_stock_code': 'BHAPET', 'isec_token': '526', 'company name': 'BHARAT PETROLEUM CORPN LTD', 'isec_token_level1': '4.1!526', 'isec_token_level2': '4.2!526'}
+2026-12-14 12:20:23,572 - Get Historical data V2 response
+2026-12-14 12:20:24,938 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BRITANNIA', 'isec_stock_code': 'BRIIND', 'isec_token': '547', 'company name': 'BRITANNIA INDUSTRIES LTD', 'isec_token_level1': '4.1!547', 'isec_token_level2': '4.2!547'}
+2026-12-14 12:20:25,376 - Get Historical data V2 response
+2026-12-14 12:20:26,676 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BSE', 'isec_stock_code': 'BSE', 'isec_token': '19585', 'company name': 'BSE LIMITED', 'isec_token_level1': '4.1!19585', 'isec_token_level2': '4.2!19585'}
+2026-12-14 12:20:27,097 - Get Historical data V2 response
+2026-12-14 12:20:28,411 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CANBK', 'isec_stock_code': 'CANBAN', 'isec_token': '10794', 'company name': 'CANARA BANK', 'isec_token_level1': '4.1!10794', 'isec_token_level2': '4.2!10794'}
+2026-12-14 12:20:28,895 - Get Historical data V2 response
+2026-12-14 12:20:30,175 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CGPOWER', 'isec_stock_code': 'CROGRE', 'isec_token': '760', 'company name': 'CG POWER AND IND SOLUTIONS LTD', 'isec_token_level1': '4.1!760', 'isec_token_level2': '4.2!760'}
+2026-12-14 12:20:30,976 - Get Historical data V2 response
+2026-12-14 12:20:32,353 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CHOLAFIN 4179 CHOLAFIN', 'isec_stock_code': 'CHON44', 'isec_token': '19257 4179 685', 'company name': 'CHOLAMANDALAM IN & FIN CO 4179 CHOLAMANDALAM INVESTMENT AND F', 'isec_token_level1': '4.1!19257 4179 685', 'isec_token_level2': '4.2!19257 4179 685'}
+2026-12-14 12:20:32,752 - Get Historical data V2 response
+2026-12-14 12:20:34,015 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CIPLA', 'isec_stock_code': 'CIPLA', 'isec_token': '694', 'company name': 'CIPLA LIMITED', 'isec_token_level1': '4.1!694', 'isec_token_level2': '4.2!694'}
+2026-12-14 12:20:34,468 - Get Historical data V2 response
+2026-12-14 12:20:35,784 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'COALINDIA', 'isec_stock_code': 'COALIN', 'isec_token': '20374', 'company name': 'COAL INDIA LIMITED', 'isec_token_level1': '4.1!20374', 'isec_token_level2': '4.2!20374'}
+2026-12-14 12:20:36,262 - Get Historical data V2 response
+2026-12-14 12:20:37,663 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CUMMINSIND', 'isec_stock_code': 'CUMIND', 'isec_token': '1901', 'company name': 'CUMMINS INDIA LTD', 'isec_token_level1': '4.1!1901', 'isec_token_level2': '4.2!1901'}
+2026-12-14 12:20:38,117 - Get Historical data V2 response
+2026-12-14 12:20:39,449 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DIVISLAB', 'isec_stock_code': 'DIVLAB', 'isec_token': '10940', 'company name': 'DIVIS LABORATORIES LIMITED', 'isec_token_level1': '4.1!10940', 'isec_token_level2': '4.2!10940'}
+2026-12-14 12:20:40,265 - Get Historical data V2 response
+2026-12-14 12:20:41,993 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DLF', 'isec_stock_code': 'DLFLIM', 'isec_token': '14732', 'company name': 'DLF LIMITED', 'isec_token_level1': '4.1!14732', 'isec_token_level2': '4.2!14732'}
+2026-12-14 12:20:42,575 - Get Historical data V2 response
+2026-12-14 12:20:43,915 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DMART', 'isec_stock_code': 'AVESUP', 'isec_token': '19913', 'company name': 'AVENUE SUPERMARTS LTD DMART', 'isec_token_level1': '4.1!19913', 'isec_token_level2': '4.2!19913'}
+2026-12-14 12:20:44,478 - Get Historical data V2 response
+2026-12-14 12:20:46,282 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DRREDDY', 'isec_stock_code': 'DRREDD', 'isec_token': '881', 'company name': 'DR REDDYS LABORATORIES LTD', 'isec_token_level1': '4.1!881', 'isec_token_level2': '4.2!881'}
+2026-12-14 12:20:47,156 - Get Historical data V2 response
+2026-12-14 12:20:48,952 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'EICHERMOT', 'isec_stock_code': 'EICMOT', 'isec_token': '910', 'company name': 'EICHER MOTORS LTD', 'isec_token_level1': '4.1!910', 'isec_token_level2': '4.2!910'}
+2026-12-14 12:20:50,244 - Get Historical data V2 response
+2026-12-14 12:20:51,684 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ENRIN', 'isec_stock_code': 'SIEENE', 'isec_token': '756871', 'company name': 'SIEMENS ENERGY INDIA LIMITED', 'isec_token_level1': '4.1!756871', 'isec_token_level2': '4.2!756871'}
+2026-12-14 12:20:52,331 - Get Historical data V2 response
+2026-12-14 12:20:53,773 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ETERNAL', 'isec_stock_code': 'ZOMLIM', 'isec_token': '5097', 'company name': 'ETERNAL LIMITED', 'isec_token_level1': '4.1!5097', 'isec_token_level2': '4.2!5097'}
+2026-12-14 12:20:54,289 - Get Historical data V2 response
+2026-12-14 12:20:56,006 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GAIL', 'isec_stock_code': 'GAIL', 'isec_token': '4717', 'company name': 'GAIL (INDIA) LIMITED', 'isec_token_level1': '4.1!4717', 'isec_token_level2': '4.2!4717'}
+2026-12-14 12:20:56,582 - Get Historical data V2 response
+2026-12-14 12:20:58,019 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GODREJCP', 'isec_stock_code': 'GODCON', 'isec_token': '10099', 'company name': 'GODREJ CONSUMER PRODUCTS LTD', 'isec_token_level1': '4.1!10099', 'isec_token_level2': '4.2!10099'}
+2026-12-14 12:20:58,543 - Get Historical data V2 response
+2026-12-14 12:20:59,982 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GRASIM', 'isec_stock_code': 'GRASIM', 'isec_token': '1232', 'company name': 'GRASIM INDUSTRIES LIMITED', 'isec_token_level1': '4.1!1232', 'isec_token_level2': '4.2!1232'}
+2026-12-14 12:21:00,719 - Get Historical data V2 response
+2026-12-14 12:21:02,108 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HAL', 'isec_stock_code': 'HINAER', 'isec_token': '2303', 'company name': 'HINDUSTAN AERONAUTICS LIMITED', 'isec_token_level1': '4.1!2303', 'isec_token_level2': '4.2!2303'}
+2026-12-14 12:21:02,547 - Get Historical data V2 response
+2026-12-14 12:21:03,931 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HCLTECH', 'isec_stock_code': 'HCLTEC', 'isec_token': '7229', 'company name': 'HCL TECHNOLOGIES LIMITED', 'isec_token_level1': '4.1!7229', 'isec_token_level2': '4.2!7229'}
+2026-12-14 12:21:04,345 - Get Historical data V2 response
+2026-12-14 12:21:05,728 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCAMC', 'isec_stock_code': 'HDFAMC', 'isec_token': '4244', 'company name': 'HDFC ASSET MANAGEMENT CO LTD', 'isec_token_level1': '4.1!4244', 'isec_token_level2': '4.2!4244'}
+2026-12-14 12:21:06,274 - Get Historical data V2 response
+2026-12-14 12:21:07,689 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCBANK 1461 HDFCBANK', 'isec_stock_code': 'HDFBAN', 'isec_token': '1333 1461 17320', 'company name': 'HDFC BANK LIMITED 1461 HDFC BANK WARRANT AUG 23', 'isec_token_level1': '4.1!1333 1461 17320', 'isec_token_level2': '4.2!1333 1461 17320'}
+2026-12-14 12:21:08,205 - Get Historical data V2 response
+2026-12-14 12:21:09,674 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCLIFE', 'isec_stock_code': 'HDFSTA', 'isec_token': '467', 'company name': 'HDFC LIFE INSURANCE COM LTD', 'isec_token_level1': '4.1!467', 'isec_token_level2': '4.2!467'}
+2026-12-14 12:21:10,281 - Get Historical data V2 response
+2026-12-14 12:21:11,757 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDALCO', 'isec_stock_code': 'HINDAL', 'isec_token': '1363', 'company name': 'HINDALCO INDUSTRIES LIMITED', 'isec_token_level1': '4.1!1363', 'isec_token_level2': '4.2!1363'}
+2026-12-14 12:21:12,439 - Get Historical data V2 response
+2026-12-14 12:21:13,921 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDUNILVR', 'isec_stock_code': 'HINLEV', 'isec_token': '1394', 'company name': 'HINDUSTAN UNILEVER LIMITED', 'isec_token_level1': '4.1!1394', 'isec_token_level2': '4.2!1394'}
+2026-12-14 12:21:14,429 - Get Historical data V2 response
+2026-12-14 12:21:15,814 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDZINC', 'isec_stock_code': 'HINZIN', 'isec_token': '1424', 'company name': 'HINDUSTAN ZINC LTD', 'isec_token_level1': '4.1!1424', 'isec_token_level2': '4.2!1424'}
+2026-12-14 12:21:16,504 - Get Historical data V2 response
+2026-12-14 12:21:17,960 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HYUNDAI', 'isec_stock_code': 'HYUMOT', 'isec_token': '25844', 'company name': 'HYUNDAI MOTOR INDIA LIMITED', 'isec_token_level1': '4.1!25844', 'isec_token_level2': '4.2!25844'}
+2026-12-14 12:21:18,414 - Get Historical data V2 response
+2026-12-14 12:21:19,809 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ICICIBANK', 'isec_stock_code': 'ICIBAN', 'isec_token': '4963', 'company name': 'ICICI BANK LIMITED', 'isec_token_level1': '4.1!4963', 'isec_token_level2': '4.2!4963'}
+2026-12-14 12:21:20,292 - Get Historical data V2 response
+2026-12-14 12:21:21,912 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IDEA', 'isec_stock_code': 'IDECEL', 'isec_token': '14366', 'company name': 'VODAFONE IDEA LIMITED', 'isec_token_level1': '4.1!14366', 'isec_token_level2': '4.2!14366'}
+2026-12-14 12:21:22,476 - Get Historical data V2 response
+2026-12-14 12:21:24,047 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'INDIGO', 'isec_stock_code': 'INTAVI', 'isec_token': '11195', 'company name': 'INTERGLOBE AVIATION LIMITED', 'isec_token_level1': '4.1!11195', 'isec_token_level2': '4.2!11195'}
+2026-12-14 12:21:24,623 - Get Historical data V2 response
+2026-12-14 12:21:26,043 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'INFY', 'isec_stock_code': 'INFTEC', 'isec_token': '1594', 'company name': 'INFOSYS LTD', 'isec_token_level1': '4.1!1594', 'isec_token_level2': '4.2!1594'}
+2026-12-14 12:21:26,583 - Get Historical data V2 response
+2026-12-14 12:21:28,107 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IOC', 'isec_stock_code': 'INDOIL', 'isec_token': '1624', 'company name': 'INDIAN OIL CORPORATION LIMITED', 'isec_token_level1': '4.1!1624', 'isec_token_level2': '4.2!1624'}
+2026-12-14 12:21:28,713 - Get Historical data V2 response
+2026-12-14 12:21:30,245 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IRFC', 'isec_stock_code': 'INDR', 'isec_token': '2029', 'company name': 'INDIAN RAILWAY FIN CORP LTD', 'isec_token_level1': '4.1!2029', 'isec_token_level2': '4.2!2029'}
+2026-12-14 12:21:31,347 - Get Historical data V2 response
+2026-12-14 12:21:32,964 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ITC', 'isec_stock_code': 'ITC', 'isec_token': '1660', 'company name': 'ITC LIMITED', 'isec_token_level1': '4.1!1660', 'isec_token_level2': '4.2!1660'}
+2026-12-14 12:21:33,583 - Get Historical data V2 response
+2026-12-14 12:21:34,914 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JINDALSTEL', 'isec_stock_code': 'JINSP', 'isec_token': '6733', 'company name': 'JINDAL STEEL LIMITED', 'isec_token_level1': '4.1!6733', 'isec_token_level2': '4.2!6733'}
+2026-12-14 12:21:35,407 - Get Historical data V2 response
+2026-12-14 12:21:36,750 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JIOFIN', 'isec_stock_code': 'JIOFIN', 'isec_token': '18143', 'company name': 'JIO FINANCIAL SERVICES LIMITED', 'isec_token_level1': '4.1!18143', 'isec_token_level2': '4.2!18143'}
+2026-12-14 12:21:37,171 - Get Historical data V2 response
+2026-12-14 12:21:38,540 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JSWSTEEL', 'isec_stock_code': 'JSWSTE', 'isec_token': '11723', 'company name': 'JSW STEEL LIMITED', 'isec_token_level1': '4.1!11723', 'isec_token_level2': '4.2!11723'}
+2026-12-14 12:21:39,008 - Get Historical data V2 response
+2026-12-14 12:21:40,328 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'KOTAKBANK', 'isec_stock_code': 'KOTMAH', 'isec_token': '1922', 'company name': 'KOTAK MAHINDRA BANK LTD', 'isec_token_level1': '4.1!1922', 'isec_token_level2': '4.2!1922'}
+2026-12-14 12:21:40,791 - Get Historical data V2 response
+2026-12-14 12:21:42,110 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'LT', 'isec_stock_code': 'LARTOU', 'isec_token': '11483', 'company name': 'LARSEN AND TOUBRO LIMITED', 'isec_token_level1': '4.1!11483', 'isec_token_level2': '4.2!11483'}
+2026-12-14 12:21:42,529 - Get Historical data V2 response
+2026-12-14 12:21:43,859 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'LTM', 'isec_stock_code': 'LTINFO', 'isec_token': '17818', 'company name': 'LTM LIMITED', 'isec_token_level1': '4.1!17818', 'isec_token_level2': '4.2!17818'}
+2026-12-14 12:21:44,318 - Get Historical data V2 response
+2026-12-14 12:21:45,638 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'M&M', 'isec_stock_code': 'MAHMAH', 'isec_token': '2031', 'company name': 'MAHINDRA & MAHINDRA LIMITED', 'isec_token_level1': '4.1!2031', 'isec_token_level2': '4.2!2031'}
+2026-12-14 12:21:46,059 - Get Historical data V2 response
+2026-12-14 12:21:47,419 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MARUTI', 'isec_stock_code': 'MARUTI', 'isec_token': '10999', 'company name': 'MARUTI SUZUKI INDIA LTD', 'isec_token_level1': '4.1!10999', 'isec_token_level2': '4.2!10999'}
+2026-12-14 12:21:47,885 - Get Historical data V2 response
+2026-12-14 12:21:49,329 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MAXHEALTH', 'isec_stock_code': 'MAXHEA', 'isec_token': '22377', 'company name': 'MAX HEALTHCARE INSTITUTE LTD', 'isec_token_level1': '4.1!22377', 'isec_token_level2': '4.2!22377'}
+2026-12-14 12:21:49,921 - Get Historical data V2 response
+2026-12-14 12:21:51,513 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MAZDOCK', 'isec_stock_code': 'MAZDOC', 'isec_token': '509', 'company name': 'MAZAGON DOCK SHIPBUILDERS LTD', 'isec_token_level1': '4.1!509', 'isec_token_level2': '4.2!509'}
+2026-12-14 12:21:52,145 - Get Historical data V2 response
+2026-12-14 12:21:53,623 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MOTHERSON', 'isec_stock_code': 'MOTSUM', 'isec_token': '4204', 'company name': 'SAMVARDHANA MOTHERSON INT LTD', 'isec_token_level1': '4.1!4204', 'isec_token_level2': '4.2!4204'}
+2026-12-14 12:21:54,227 - Get Historical data V2 response
+2026-12-14 12:21:55,637 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MUTHOOTFIN', 'isec_stock_code': 'MUTFIN', 'isec_token': '23650', 'company name': 'MUTHOOT FINANCE LIMITED', 'isec_token_level1': '4.1!23650', 'isec_token_level2': '4.2!23650'}
+2026-12-14 12:21:56,157 - Get Historical data V2 response
+2026-12-14 12:21:57,684 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'NESTLEIND', 'isec_stock_code': 'NESIND', 'isec_token': '17963', 'company name': 'NESTLE INDIA LIMITED', 'isec_token_level1': '4.1!17963', 'isec_token_level2': '4.2!17963'}
+2026-12-14 12:21:58,268 - Get Historical data V2 response
+2026-12-14 12:21:59,976 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'NTPC', 'isec_stock_code': 'NTPC', 'isec_token': '11630', 'company name': 'NTPC LIMITED', 'isec_token_level1': '4.1!11630', 'isec_token_level2': '4.2!11630'}
+2026-12-14 12:22:00,497 - Get Historical data V2 response
+2026-12-14 12:22:01,868 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ONGC', 'isec_stock_code': 'ONGC', 'isec_token': '2475', 'company name': 'OIL AND NATURAL GAS CORPORATIO', 'isec_token_level1': '4.1!2475', 'isec_token_level2': '4.2!2475'}
+2026-12-14 12:22:02,332 - Get Historical data V2 response
+2026-12-14 12:22:03,841 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PFC', 'isec_stock_code': 'POWFIN', 'isec_token': '14299', 'company name': 'POWER FINANCE CORPORATION LTD', 'isec_token_level1': '4.1!14299', 'isec_token_level2': '4.2!14299'}
+2026-12-14 12:22:05,121 - Get Historical data V2 response
+2026-12-14 12:22:06,851 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PIDILITIND', 'isec_stock_code': 'PIDIND', 'isec_token': '2664', 'company name': 'PIDILITE INDUSTRIES LTD', 'isec_token_level1': '4.1!2664', 'isec_token_level2': '4.2!2664'}
+2026-12-14 12:22:07,367 - Get Historical data V2 response
+2026-12-14 12:22:08,783 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PNB', 'isec_stock_code': 'PUNBAN', 'isec_token': '10666', 'company name': 'PUNJAB NATIONAL BANK', 'isec_token_level1': '4.1!10666', 'isec_token_level2': '4.2!10666'}
+2026-12-14 12:22:09,311 - Get Historical data V2 response
+2026-12-14 12:22:10,939 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POLYCAB', 'isec_stock_code': 'POLI', 'isec_token': '9590', 'company name': 'POLYCAB INDIA LIMITED', 'isec_token_level1': '4.1!9590', 'isec_token_level2': '4.2!9590'}
+2026-12-14 12:22:11,619 - Get Historical data V2 response
+2026-12-14 12:22:13,091 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POWERGRID', 'isec_stock_code': 'POWGRI', 'isec_token': '14977', 'company name': 'POWER GRID CORPORATION OF INDI', 'isec_token_level1': '4.1!14977', 'isec_token_level2': '4.2!14977'}
+2026-12-14 12:22:13,616 - Get Historical data V2 response
+2026-12-14 12:22:15,021 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POWERINDIA', 'isec_stock_code': 'ABBPOW', 'isec_token': '18457', 'company name': 'HITACHI ENERGY INDIA LIMITED', 'isec_token_level1': '4.1!18457', 'isec_token_level2': '4.2!18457'}
+2026-12-14 12:22:15,644 - Get Historical data V2 response
+2026-12-14 12:22:17,133 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'RELIANCE', 'isec_stock_code': 'RELIND', 'isec_token': '2885', 'company name': 'RELIANCE INDUSTRIES', 'isec_token_level1': '4.1!2885', 'isec_token_level2': '4.2!2885'}
+2026-12-14 12:22:17,774 - Get Historical data V2 response
+2026-12-14 12:22:19,580 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SBILIFE', 'isec_stock_code': 'SBILIF', 'isec_token': '21808', 'company name': 'SBI LIFE INSURANCE COMPANY LTD', 'isec_token_level1': '4.1!21808', 'isec_token_level2': '4.2!21808'}
+2026-12-14 12:22:20,152 - Get Historical data V2 response
+2026-12-14 12:22:21,779 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SBIN', 'isec_stock_code': 'STABAN', 'isec_token': '3045', 'company name': 'STATE BANK OF INDIA', 'isec_token_level1': '4.1!3045', 'isec_token_level2': '4.2!3045'}
+2026-12-14 12:22:22,361 - Get Historical data V2 response
+2026-12-14 12:22:23,914 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SHRIRAMFIN', 'isec_stock_code': 'SHRTRA', 'isec_token': '4306', 'company name': 'SHRIRAM FINANCE LIMITED', 'isec_token_level1': '4.1!4306', 'isec_token_level2': '4.2!4306'}
+2026-12-14 12:22:24,535 - Get Historical data V2 response
+2026-12-14 12:22:25,933 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SIEMENS', 'isec_stock_code': 'SIEMEN', 'isec_token': '3150', 'company name': 'SIEMENS LTD', 'isec_token_level1': '4.1!3150', 'isec_token_level2': '4.2!3150'}
+2026-12-14 12:22:26,465 - Get Historical data V2 response
+2026-12-14 12:22:28,011 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SOLARINDS', 'isec_stock_code': 'SOLIN', 'isec_token': '13332', 'company name': 'SOLAR INDUSTRIES INDIA LIMITED', 'isec_token_level1': '4.1!13332', 'isec_token_level2': '4.2!13332'}
+2026-12-14 12:22:28,536 - Get Historical data V2 response
+2026-12-14 12:22:30,762 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SUNPHARMA', 'isec_stock_code': 'SUNPHA', 'isec_token': '3351', 'company name': 'SUN PHARMACEUTICAL INDUSTRIES', 'isec_token_level1': '4.1!3351', 'isec_token_level2': '4.2!3351'}
+2026-12-14 12:22:32,291 - Get Historical data V2 response
+2026-12-14 12:22:34,526 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATACAP', 'isec_stock_code': 'TATCAP', 'isec_token': '759265', 'company name': 'TATA CAPITAL LIMITED', 'isec_token_level1': '4.1!759265', 'isec_token_level2': '4.2!759265'}
+2026-12-14 12:22:35,981 - Get Historical data V2 response
+2026-12-14 12:22:37,475 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATACONSUM', 'isec_stock_code': 'TATGLO', 'isec_token': '3432', 'company name': 'TATA CONSUMER PRODUCTS LIMITED', 'isec_token_level1': '4.1!3432', 'isec_token_level2': '4.2!3432'}
+2026-12-14 12:22:37,934 - Get Historical data V2 response
+2026-12-14 12:22:39,331 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATAPOWER', 'isec_stock_code': 'TATPOW', 'isec_token': '3426', 'company name': 'TATA POWER CO LTD', 'isec_token_level1': '4.1!3426', 'isec_token_level2': '4.2!3426'}
+2026-12-14 12:22:39,934 - Get Historical data V2 response
+2026-12-14 12:22:41,409 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATASTEEL', 'isec_stock_code': 'TATSTE', 'isec_token': '3499', 'company name': 'TATA STEEL LIMITED', 'isec_token_level1': '4.1!3499', 'isec_token_level2': '4.2!3499'}
+2026-12-14 12:22:41,875 - Get Historical data V2 response
+2026-12-14 12:22:43,253 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TCS', 'isec_stock_code': 'TCS', 'isec_token': '11536', 'company name': 'TATA CONSULTANCY SERVICES LTD', 'isec_token_level1': '4.1!11536', 'isec_token_level2': '4.2!11536'}
+2026-12-14 12:22:43,768 - Get Historical data V2 response
+2026-12-14 12:22:45,277 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TECHM', 'isec_stock_code': 'TECMAH', 'isec_token': '13538', 'company name': 'TECH MAHINDRA LIMITED', 'isec_token_level1': '4.1!13538', 'isec_token_level2': '4.2!13538'}
+2026-12-14 12:22:45,907 - Get Historical data V2 response
+2026-12-14 12:22:47,408 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TITAN', 'isec_stock_code': 'TITIND', 'isec_token': '3506', 'company name': 'TITAN COMPANY LIMITED', 'isec_token_level1': '4.1!3506', 'isec_token_level2': '4.2!3506'}
+2026-12-14 12:22:47,983 - Get Historical data V2 response
+2026-12-14 12:22:50,198 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TMCV', 'isec_stock_code': 'TATCOV', 'isec_token': '759782', 'company name': 'TATA MOTORS LIMITED', 'isec_token_level1': '4.1!759782', 'isec_token_level2': '4.2!759782'}
+2026-12-14 12:22:50,805 - Get Historical data V2 response
+2026-12-14 12:22:52,352 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TMPV', 'isec_stock_code': 'TATMOT', 'isec_token': '3456', 'company name': 'TATA MOTORS PAX VEHICLES LTD', 'isec_token_level1': '4.1!3456', 'isec_token_level2': '4.2!3456'}
+2026-12-14 12:22:53,010 - Get Historical data V2 response
+2026-12-14 12:22:54,493 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TORNTPHARM', 'isec_stock_code': 'TORPHA', 'isec_token': '3518', 'company name': 'TORRENT PHARMACEUTICALS LTD', 'isec_token_level1': '4.1!3518', 'isec_token_level2': '4.2!3518'}
+2026-12-14 12:22:55,027 - Get Historical data V2 response
+2026-12-14 12:22:56,628 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TRENT', 'isec_stock_code': 'TRENT', 'isec_token': '1964', 'company name': 'TRENT LTD', 'isec_token_level1': '4.1!1964', 'isec_token_level2': '4.2!1964'}
+2026-12-14 12:22:57,204 - Get Historical data V2 response
+2026-12-14 12:22:58,605 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TVSMOTOR', 'isec_stock_code': 'TVSMOT', 'isec_token': '8479', 'company name': 'TVS MOTOR COMPANY LIMITED', 'isec_token_level1': '4.1!8479', 'isec_token_level2': '4.2!8479'}
+2026-12-14 12:22:59,140 - Get Historical data V2 response
+2026-12-14 12:23:00,544 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ULTRACEMCO', 'isec_stock_code': 'ULTCEM', 'isec_token': '11532', 'company name': 'ULTRATECH CEMENT LIMITED', 'isec_token_level1': '4.1!11532', 'isec_token_level2': '4.2!11532'}
+2026-12-14 12:23:01,104 - Get Historical data V2 response
+2026-12-14 12:23:02,672 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'UNIONBANK', 'isec_stock_code': 'UNIBAN', 'isec_token': '10753', 'company name': 'UNION BANK OF INDIA', 'isec_token_level1': '4.1!10753', 'isec_token_level2': '4.2!10753'}
+2026-12-14 12:23:03,213 - Get Historical data V2 response
+2026-12-14 12:23:04,582 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VAML', 'isec_stock_code': 'VEDALU', 'isec_token': '750174', 'company name': 'VEDANTA ALUMINIUM METAL LTD', 'isec_token_level1': '4.1!750174', 'isec_token_level2': '4.2!750174'}
+2026-12-14 12:23:05,102 - Get Historical data V2 response
+2026-12-14 12:23:06,595 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VBL', 'isec_stock_code': 'VARBEV', 'isec_token': '18921', 'company name': 'VARUN BEVERAGES LIMITED', 'isec_token_level1': '4.1!18921', 'isec_token_level2': '4.2!18921'}
+2026-12-14 12:23:07,287 - Get Historical data V2 response
+2026-12-14 12:23:08,640 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VEDL', 'isec_stock_code': 'VEDLIM', 'isec_token': '3063', 'company name': 'VEDANTA LIMITED', 'isec_token_level1': '4.1!3063', 'isec_token_level2': '4.2!3063'}
+2026-12-14 12:23:09,121 - Get Historical data V2 response
+2026-12-14 12:23:10,481 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'WIPRO', 'isec_stock_code': 'WIPRO', 'isec_token': '3787', 'company name': 'WIPRO LTD', 'isec_token_level1': '4.1!3787', 'isec_token_level2': '4.2!3787'}
+2026-12-14 12:23:10,975 - Get Historical data V2 response
+2026-12-14 12:23:12,376 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ZYDUSLIFE', 'isec_stock_code': 'CADHEA', 'isec_token': '7929', 'company name': 'ZYDUS LIFESCIENCES LIMITED', 'isec_token_level1': '4.1!7929', 'isec_token_level2': '4.2!7929'}
+2026-12-14 12:23:12,878 - Get Historical data V2 response
+2026-12-14 12:39:01,383 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ABB', 'isec_stock_code': 'ABB', 'isec_token': '13', 'company name': 'ABB INDIA LIMITED', 'isec_token_level1': '4.1!13', 'isec_token_level2': '4.2!13'}
+2026-12-14 12:39:01,670 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIENSOL', 'isec_stock_code': 'ADATRA', 'isec_token': '10217', 'company name': 'ADANI ENERGY SOLUTIONS LIMITED', 'isec_token_level1': '4.1!10217', 'isec_token_level2': '4.2!10217'}
+2026-12-14 12:39:01,974 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIENT', 'isec_stock_code': 'ADAENT', 'isec_token': '25', 'company name': 'ADANI ENTERPRISES LIMITED', 'isec_token_level1': '4.1!25', 'isec_token_level2': '4.2!25'}
+2026-12-14 12:39:02,185 - Get Historical data V2 response
+2026-12-14 12:39:02,381 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIGREEN', 'isec_stock_code': 'ADAGRE', 'isec_token': '3563', 'company name': 'ADANI GREEN ENERGY LTD', 'isec_token_level1': '4.1!3563', 'isec_token_level2': '4.2!3563'}
+2026-12-14 12:39:02,900 - Get Historical data V2 response
+2026-12-14 12:39:02,953 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIPORTS', 'isec_stock_code': 'ADAPOR', 'isec_token': '15083', 'company name': 'ADANI PORT AND SPECIAL ECONO', 'isec_token_level1': '4.1!15083', 'isec_token_level2': '4.2!15083'}
+2026-12-14 12:39:03,382 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ADANIPOWER', 'isec_stock_code': 'ADAPOW', 'isec_token': '17388', 'company name': 'ADANI POWER LIMITED', 'isec_token_level1': '4.1!17388', 'isec_token_level2': '4.2!17388'}
+2026-12-14 12:39:03,805 - Get Historical data V2 response
+2026-12-14 12:39:04,277 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'AMBUJACEM', 'isec_stock_code': 'AMBCE', 'isec_token': '1270', 'company name': 'AMBUJA CEMENTS LTD', 'isec_token_level1': '4.1!1270', 'isec_token_level2': '4.2!1270'}
+2026-12-14 12:39:04,860 - Get Historical data V2 response
+2026-12-14 12:39:05,462 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'APOLLOHOSP', 'isec_stock_code': 'APOHOS', 'isec_token': '157', 'company name': 'APOLLO HOSPITALS ENTERPRISES L', 'isec_token_level1': '4.1!157', 'isec_token_level2': '4.2!157'}
+2026-12-14 12:39:05,957 - Get Historical data V2 response
+2026-12-14 12:39:06,579 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ASIANPAINT', 'isec_stock_code': 'ASIPAI', 'isec_token': '236', 'company name': 'ASIAN PAINTS INDIA LTD', 'isec_token_level1': '4.1!236', 'isec_token_level2': '4.2!236'}
+2026-12-14 12:39:06,687 - Get Historical data V2 response
+2026-12-14 12:39:07,224 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'AXISBANK', 'isec_stock_code': 'AXIBAN', 'isec_token': '5900', 'company name': 'AXIS BANK LIMITED', 'isec_token_level1': '4.1!5900', 'isec_token_level2': '4.2!5900'}
+2026-12-14 12:39:07,357 - Get Historical data V2 response
+2026-12-14 12:39:07,793 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJ-AUTO', 'isec_stock_code': 'BAAUTO', 'isec_token': '16669', 'company name': 'BAJAJ AUTO LIMITED', 'isec_token_level1': '4.1!16669', 'isec_token_level2': '4.2!16669'}
+2026-12-14 12:39:08,058 - Get Historical data V2 response
+2026-12-14 12:39:08,479 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJFINSV', 'isec_stock_code': 'BAFINS', 'isec_token': '16675', 'company name': 'BAJAJ FINSERV LIMITED', 'isec_token_level1': '4.1!16675', 'isec_token_level2': '4.2!16675'}
+2026-12-14 12:39:08,855 - Get Historical data V2 response
+2026-12-14 12:39:09,615 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJAJHLDNG', 'isec_stock_code': 'BAJHOL', 'isec_token': '305', 'company name': 'BAJAJ HOLDINGS & INVESTMENT LI', 'isec_token_level1': '4.1!305', 'isec_token_level2': '4.2!305'}
+2026-12-14 12:39:10,223 - Get Historical data V2 response
+2026-12-14 12:39:10,809 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BAJFINANCE', 'isec_stock_code': 'BAJFI', 'isec_token': '317', 'company name': 'BAJAJ FINANCE LIMITED', 'isec_token_level1': '4.1!317', 'isec_token_level2': '4.2!317'}
+2026-12-14 12:39:10,824 - Get Historical data V2 response
+2026-12-14 12:39:11,428 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BANKBARODA', 'isec_stock_code': 'BANBAR', 'isec_token': '4668', 'company name': 'BANK OF BARODA', 'isec_token_level1': '4.1!4668', 'isec_token_level2': '4.2!4668'}
+2026-12-14 12:39:11,634 - Get Historical data V2 response
+2026-12-14 12:39:12,248 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BEL', 'isec_stock_code': 'BHAELE', 'isec_token': '383', 'company name': 'BHARAT ELECTRONICS LTD', 'isec_token_level1': '4.1!383', 'isec_token_level2': '4.2!383'}
+2026-12-14 12:39:12,567 - Get Historical data V2 response
+2026-12-14 12:39:13,169 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BHARTIARTL', 'isec_stock_code': 'BHAAIR', 'isec_token': '10604', 'company name': 'BHARTI AIRTEL LTD', 'isec_token_level1': '4.1!10604', 'isec_token_level2': '4.2!10604'}
+2026-12-14 12:39:13,315 - Get Historical data V2 response
+2026-12-14 12:39:13,799 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BOSCHLTD', 'isec_stock_code': 'BOSLIM', 'isec_token': '2181', 'company name': 'BOSCH LIMITED', 'isec_token_level1': '4.1!2181', 'isec_token_level2': '4.2!2181'}
+2026-12-14 12:39:14,546 - Get Historical data V2 response
+2026-12-14 12:39:15,309 - Get Historical data V2 response
+2026-12-14 12:39:15,454 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BPCL', 'isec_stock_code': 'BHAPET', 'isec_token': '526', 'company name': 'BHARAT PETROLEUM CORPN LTD', 'isec_token_level1': '4.1!526', 'isec_token_level2': '4.2!526'}
+2026-12-14 12:39:15,884 - Get Historical data V2 response
+2026-12-14 12:39:15,931 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BRITANNIA', 'isec_stock_code': 'BRIIND', 'isec_token': '547', 'company name': 'BRITANNIA INDUSTRIES LTD', 'isec_token_level1': '4.1!547', 'isec_token_level2': '4.2!547'}
+2026-12-14 12:39:16,317 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'BSE', 'isec_stock_code': 'BSE', 'isec_token': '19585', 'company name': 'BSE LIMITED', 'isec_token_level1': '4.1!19585', 'isec_token_level2': '4.2!19585'}
+2026-12-14 12:39:16,592 - Get Historical data V2 response
+2026-12-14 12:39:16,946 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CANBK', 'isec_stock_code': 'CANBAN', 'isec_token': '10794', 'company name': 'CANARA BANK', 'isec_token_level1': '4.1!10794', 'isec_token_level2': '4.2!10794'}
+2026-12-14 12:39:17,444 - Get Historical data V2 response
+2026-12-14 12:39:17,846 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CGPOWER', 'isec_stock_code': 'CROGRE', 'isec_token': '760', 'company name': 'CG POWER AND IND SOLUTIONS LTD', 'isec_token_level1': '4.1!760', 'isec_token_level2': '4.2!760'}
+2026-12-14 12:39:18,328 - Get Historical data V2 response
+2026-12-14 12:39:18,672 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CHOLAFIN 4179 CHOLAFIN', 'isec_stock_code': 'CHON44', 'isec_token': '19257 4179 685', 'company name': 'CHOLAMANDALAM IN & FIN CO 4179 CHOLAMANDALAM INVESTMENT AND F', 'isec_token_level1': '4.1!19257 4179 685', 'isec_token_level2': '4.2!19257 4179 685'}
+2026-12-14 12:39:19,682 - Get Historical data V2 response
+2026-12-14 12:39:20,327 - Get Historical data V2 response
+2026-12-14 12:39:20,360 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CIPLA', 'isec_stock_code': 'CIPLA', 'isec_token': '694', 'company name': 'CIPLA LIMITED', 'isec_token_level1': '4.1!694', 'isec_token_level2': '4.2!694'}
+2026-12-14 12:39:21,153 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'COALINDIA', 'isec_stock_code': 'COALIN', 'isec_token': '20374', 'company name': 'COAL INDIA LIMITED', 'isec_token_level1': '4.1!20374', 'isec_token_level2': '4.2!20374'}
+2026-12-14 12:39:21,245 - Get Historical data V2 response
+2026-12-14 12:39:22,090 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'CUMMINSIND', 'isec_stock_code': 'CUMIND', 'isec_token': '1901', 'company name': 'CUMMINS INDIA LTD', 'isec_token_level1': '4.1!1901', 'isec_token_level2': '4.2!1901'}
+2026-12-14 12:39:22,121 - Get Historical data V2 response
+2026-12-14 12:39:22,687 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DIVISLAB', 'isec_stock_code': 'DIVLAB', 'isec_token': '10940', 'company name': 'DIVIS LABORATORIES LIMITED', 'isec_token_level1': '4.1!10940', 'isec_token_level2': '4.2!10940'}
+2026-12-14 12:39:22,997 - Get Historical data V2 response
+2026-12-14 12:39:23,630 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DLF', 'isec_stock_code': 'DLFLIM', 'isec_token': '14732', 'company name': 'DLF LIMITED', 'isec_token_level1': '4.1!14732', 'isec_token_level2': '4.2!14732'}
+2026-12-14 12:39:23,727 - Get Historical data V2 response
+2026-12-14 12:39:25,362 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DMART', 'isec_stock_code': 'AVESUP', 'isec_token': '19913', 'company name': 'AVENUE SUPERMARTS LTD DMART', 'isec_token_level1': '4.1!19913', 'isec_token_level2': '4.2!19913'}
+2026-12-14 12:39:25,505 - Get Historical data V2 response
+2026-12-14 12:39:25,832 - Get Historical data V2 response
+2026-12-14 12:39:26,443 - Get Historical data V2 response
+2026-12-14 12:39:26,548 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'DRREDDY', 'isec_stock_code': 'DRREDD', 'isec_token': '881', 'company name': 'DR REDDYS LABORATORIES LTD', 'isec_token_level1': '4.1!881', 'isec_token_level2': '4.2!881'}
+2026-12-14 12:39:27,102 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'EICHERMOT', 'isec_stock_code': 'EICMOT', 'isec_token': '910', 'company name': 'EICHER MOTORS LTD', 'isec_token_level1': '4.1!910', 'isec_token_level2': '4.2!910'}
+2026-12-14 12:39:27,258 - Get Historical data V2 response
+2026-12-14 12:39:27,686 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ENRIN', 'isec_stock_code': 'SIEENE', 'isec_token': '756871', 'company name': 'SIEMENS ENERGY INDIA LIMITED', 'isec_token_level1': '4.1!756871', 'isec_token_level2': '4.2!756871'}
+2026-12-14 12:39:27,912 - Get Historical data V2 response
+2026-12-14 12:39:28,144 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ETERNAL', 'isec_stock_code': 'ZOMLIM', 'isec_token': '5097', 'company name': 'ETERNAL LIMITED', 'isec_token_level1': '4.1!5097', 'isec_token_level2': '4.2!5097'}
+2026-12-14 12:39:28,549 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GAIL', 'isec_stock_code': 'GAIL', 'isec_token': '4717', 'company name': 'GAIL (INDIA) LIMITED', 'isec_token_level1': '4.1!4717', 'isec_token_level2': '4.2!4717'}
+2026-12-14 12:39:28,699 - Get Historical data V2 response
+2026-12-14 12:39:29,148 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GODREJCP', 'isec_stock_code': 'GODCON', 'isec_token': '10099', 'company name': 'GODREJ CONSUMER PRODUCTS LTD', 'isec_token_level1': '4.1!10099', 'isec_token_level2': '4.2!10099'}
+2026-12-14 12:39:29,668 - Get Historical data V2 response
+2026-12-14 12:39:30,070 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'GRASIM', 'isec_stock_code': 'GRASIM', 'isec_token': '1232', 'company name': 'GRASIM INDUSTRIES LIMITED', 'isec_token_level1': '4.1!1232', 'isec_token_level2': '4.2!1232'}
+2026-12-14 12:39:30,319 - Get Historical data V2 response
+2026-12-14 12:39:30,751 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HAL', 'isec_stock_code': 'HINAER', 'isec_token': '2303', 'company name': 'HINDUSTAN AERONAUTICS LIMITED', 'isec_token_level1': '4.1!2303', 'isec_token_level2': '4.2!2303'}
+2026-12-14 12:39:31,362 - Get Historical data V2 response
+2026-12-14 12:39:31,934 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HCLTECH', 'isec_stock_code': 'HCLTEC', 'isec_token': '7229', 'company name': 'HCL TECHNOLOGIES LIMITED', 'isec_token_level1': '4.1!7229', 'isec_token_level2': '4.2!7229'}
+2026-12-14 12:39:32,177 - Get Historical data V2 response
+2026-12-14 12:39:32,506 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCAMC', 'isec_stock_code': 'HDFAMC', 'isec_token': '4244', 'company name': 'HDFC ASSET MANAGEMENT CO LTD', 'isec_token_level1': '4.1!4244', 'isec_token_level2': '4.2!4244'}
+2026-12-14 12:39:32,767 - Get Historical data V2 response
+2026-12-14 12:39:33,053 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCBANK 1461 HDFCBANK', 'isec_stock_code': 'HDFBAN', 'isec_token': '1333 1461 17320', 'company name': 'HDFC BANK LIMITED 1461 HDFC BANK WARRANT AUG 23', 'isec_token_level1': '4.1!1333 1461 17320', 'isec_token_level2': '4.2!1333 1461 17320'}
+2026-12-14 12:39:33,574 - Get Historical data V2 response
+2026-12-14 12:39:33,926 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HDFCLIFE', 'isec_stock_code': 'HDFSTA', 'isec_token': '467', 'company name': 'HDFC LIFE INSURANCE COM LTD', 'isec_token_level1': '4.1!467', 'isec_token_level2': '4.2!467'}
+2026-12-14 12:39:34,587 - Get Historical data V2 response
+2026-12-14 12:39:34,949 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDALCO', 'isec_stock_code': 'HINDAL', 'isec_token': '1363', 'company name': 'HINDALCO INDUSTRIES LIMITED', 'isec_token_level1': '4.1!1363', 'isec_token_level2': '4.2!1363'}
+2026-12-14 12:39:35,403 - Get Historical data V2 response
+2026-12-14 12:39:35,690 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDUNILVR', 'isec_stock_code': 'HINLEV', 'isec_token': '1394', 'company name': 'HINDUSTAN UNILEVER LIMITED', 'isec_token_level1': '4.1!1394', 'isec_token_level2': '4.2!1394'}
+2026-12-14 12:39:36,238 - Get Historical data V2 response
+2026-12-14 12:39:36,594 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HINDZINC', 'isec_stock_code': 'HINZIN', 'isec_token': '1424', 'company name': 'HINDUSTAN ZINC LTD', 'isec_token_level1': '4.1!1424', 'isec_token_level2': '4.2!1424'}
+2026-12-14 12:39:37,107 - Get Historical data V2 response
+2026-12-14 12:39:37,435 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'HYUNDAI', 'isec_stock_code': 'HYUMOT', 'isec_token': '25844', 'company name': 'HYUNDAI MOTOR INDIA LIMITED', 'isec_token_level1': '4.1!25844', 'isec_token_level2': '4.2!25844'}
+2026-12-14 12:39:37,904 - Get Historical data V2 response
+2026-12-14 12:39:38,171 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ICICIBANK', 'isec_stock_code': 'ICIBAN', 'isec_token': '4963', 'company name': 'ICICI BANK LIMITED', 'isec_token_level1': '4.1!4963', 'isec_token_level2': '4.2!4963'}
+2026-12-14 12:39:38,843 - Get Historical data V2 response
+2026-12-14 12:39:39,493 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IDEA', 'isec_stock_code': 'IDECEL', 'isec_token': '14366', 'company name': 'VODAFONE IDEA LIMITED', 'isec_token_level1': '4.1!14366', 'isec_token_level2': '4.2!14366'}
+2026-12-14 12:39:39,767 - Get Historical data V2 response
+2026-12-14 12:39:40,083 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'INDIGO', 'isec_stock_code': 'INTAVI', 'isec_token': '11195', 'company name': 'INTERGLOBE AVIATION LIMITED', 'isec_token_level1': '4.1!11195', 'isec_token_level2': '4.2!11195'}
+2026-12-14 12:39:40,561 - Get Historical data V2 response
+2026-12-14 12:39:40,912 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'INFY', 'isec_stock_code': 'INFTEC', 'isec_token': '1594', 'company name': 'INFOSYS LTD', 'isec_token_level1': '4.1!1594', 'isec_token_level2': '4.2!1594'}
+2026-12-14 12:39:41,369 - Get Historical data V2 response
+2026-12-14 12:39:41,658 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IOC', 'isec_stock_code': 'INDOIL', 'isec_token': '1624', 'company name': 'INDIAN OIL CORPORATION LIMITED', 'isec_token_level1': '4.1!1624', 'isec_token_level2': '4.2!1624'}
+2026-12-14 12:39:42,116 - Get Historical data V2 response
+2026-12-14 12:39:42,358 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'IRFC', 'isec_stock_code': 'INDR', 'isec_token': '2029', 'company name': 'INDIAN RAILWAY FIN CORP LTD', 'isec_token_level1': '4.1!2029', 'isec_token_level2': '4.2!2029'}
+2026-12-14 12:39:42,990 - Get Historical data V2 response
+2026-12-14 12:39:43,311 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ITC', 'isec_stock_code': 'ITC', 'isec_token': '1660', 'company name': 'ITC LIMITED', 'isec_token_level1': '4.1!1660', 'isec_token_level2': '4.2!1660'}
+2026-12-14 12:39:44,029 - Get Historical data V2 response
+2026-12-14 12:39:44,400 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JINDALSTEL', 'isec_stock_code': 'JINSP', 'isec_token': '6733', 'company name': 'JINDAL STEEL LIMITED', 'isec_token_level1': '4.1!6733', 'isec_token_level2': '4.2!6733'}
+2026-12-14 12:39:44,878 - Get Historical data V2 response
+2026-12-14 12:39:45,231 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JIOFIN', 'isec_stock_code': 'JIOFIN', 'isec_token': '18143', 'company name': 'JIO FINANCIAL SERVICES LIMITED', 'isec_token_level1': '4.1!18143', 'isec_token_level2': '4.2!18143'}
+2026-12-14 12:39:45,699 - Get Historical data V2 response
+2026-12-14 12:39:46,028 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'JSWSTEEL', 'isec_stock_code': 'JSWSTE', 'isec_token': '11723', 'company name': 'JSW STEEL LIMITED', 'isec_token_level1': '4.1!11723', 'isec_token_level2': '4.2!11723'}
+2026-12-14 12:39:46,520 - Get Historical data V2 response
+2026-12-14 12:39:46,776 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'KOTAKBANK', 'isec_stock_code': 'KOTMAH', 'isec_token': '1922', 'company name': 'KOTAK MAHINDRA BANK LTD', 'isec_token_level1': '4.1!1922', 'isec_token_level2': '4.2!1922'}
+2026-12-14 12:39:47,294 - Get Historical data V2 response
+2026-12-14 12:39:47,607 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'LT', 'isec_stock_code': 'LARTOU', 'isec_token': '11483', 'company name': 'LARSEN AND TOUBRO LIMITED', 'isec_token_level1': '4.1!11483', 'isec_token_level2': '4.2!11483'}
+2026-12-14 12:39:48,172 - Get Historical data V2 response
+2026-12-14 12:39:48,481 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'LTM', 'isec_stock_code': 'LTINFO', 'isec_token': '17818', 'company name': 'LTM LIMITED', 'isec_token_level1': '4.1!17818', 'isec_token_level2': '4.2!17818'}
+2026-12-14 12:39:49,219 - Get Historical data V2 response
+2026-12-14 12:39:49,573 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'M&M', 'isec_stock_code': 'MAHMAH', 'isec_token': '2031', 'company name': 'MAHINDRA & MAHINDRA LIMITED', 'isec_token_level1': '4.1!2031', 'isec_token_level2': '4.2!2031'}
+2026-12-14 12:39:49,928 - Get Historical data V2 response
+2026-12-14 12:39:50,240 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MARUTI', 'isec_stock_code': 'MARUTI', 'isec_token': '10999', 'company name': 'MARUTI SUZUKI INDIA LTD', 'isec_token_level1': '4.1!10999', 'isec_token_level2': '4.2!10999'}
+2026-12-14 12:39:50,723 - Get Historical data V2 response
+2026-12-14 12:39:51,023 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MAXHEALTH', 'isec_stock_code': 'MAXHEA', 'isec_token': '22377', 'company name': 'MAX HEALTHCARE INSTITUTE LTD', 'isec_token_level1': '4.1!22377', 'isec_token_level2': '4.2!22377'}
+2026-12-14 12:39:51,557 - Get Historical data V2 response
+2026-12-14 12:39:51,837 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MAZDOCK', 'isec_stock_code': 'MAZDOC', 'isec_token': '509', 'company name': 'MAZAGON DOCK SHIPBUILDERS LTD', 'isec_token_level1': '4.1!509', 'isec_token_level2': '4.2!509'}
+2026-12-14 12:39:52,467 - Get Historical data V2 response
+2026-12-14 12:39:52,770 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MOTHERSON', 'isec_stock_code': 'MOTSUM', 'isec_token': '4204', 'company name': 'SAMVARDHANA MOTHERSON INT LTD', 'isec_token_level1': '4.1!4204', 'isec_token_level2': '4.2!4204'}
+2026-12-14 12:39:53,316 - Get Historical data V2 response
+2026-12-14 12:39:53,627 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'MUTHOOTFIN', 'isec_stock_code': 'MUTFIN', 'isec_token': '23650', 'company name': 'MUTHOOT FINANCE LIMITED', 'isec_token_level1': '4.1!23650', 'isec_token_level2': '4.2!23650'}
+2026-12-14 12:39:54,449 - Get Historical data V2 response
+2026-12-14 12:39:54,805 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'NESTLEIND', 'isec_stock_code': 'NESIND', 'isec_token': '17963', 'company name': 'NESTLE INDIA LIMITED', 'isec_token_level1': '4.1!17963', 'isec_token_level2': '4.2!17963'}
+2026-12-14 12:39:55,107 - Get Historical data V2 response
+2026-12-14 12:39:55,473 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'NTPC', 'isec_stock_code': 'NTPC', 'isec_token': '11630', 'company name': 'NTPC LIMITED', 'isec_token_level1': '4.1!11630', 'isec_token_level2': '4.2!11630'}
+2026-12-14 12:39:55,959 - Get Historical data V2 response
+2026-12-14 12:39:56,275 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ONGC', 'isec_stock_code': 'ONGC', 'isec_token': '2475', 'company name': 'OIL AND NATURAL GAS CORPORATIO', 'isec_token_level1': '4.1!2475', 'isec_token_level2': '4.2!2475'}
+2026-12-14 12:39:56,820 - Get Historical data V2 response
+2026-12-14 12:39:57,199 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PFC', 'isec_stock_code': 'POWFIN', 'isec_token': '14299', 'company name': 'POWER FINANCE CORPORATION LTD', 'isec_token_level1': '4.1!14299', 'isec_token_level2': '4.2!14299'}
+2026-12-14 12:39:57,723 - Get Historical data V2 response
+2026-12-14 12:39:58,023 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PIDILITIND', 'isec_stock_code': 'PIDIND', 'isec_token': '2664', 'company name': 'PIDILITE INDUSTRIES LTD', 'isec_token_level1': '4.1!2664', 'isec_token_level2': '4.2!2664'}
+2026-12-14 12:39:58,469 - Get Historical data V2 response
+2026-12-14 12:39:58,732 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'PNB', 'isec_stock_code': 'PUNBAN', 'isec_token': '10666', 'company name': 'PUNJAB NATIONAL BANK', 'isec_token_level1': '4.1!10666', 'isec_token_level2': '4.2!10666'}
+2026-12-14 12:39:59,470 - Get Historical data V2 response
+2026-12-14 12:39:59,764 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POLYCAB', 'isec_stock_code': 'POLI', 'isec_token': '9590', 'company name': 'POLYCAB INDIA LIMITED', 'isec_token_level1': '4.1!9590', 'isec_token_level2': '4.2!9590'}
+2026-12-14 12:40:00,218 - Get Historical data V2 response
+2026-12-14 12:40:00,536 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POWERGRID', 'isec_stock_code': 'POWGRI', 'isec_token': '14977', 'company name': 'POWER GRID CORPORATION OF INDI', 'isec_token_level1': '4.1!14977', 'isec_token_level2': '4.2!14977'}
+2026-12-14 12:40:01,072 - Get Historical data V2 response
+2026-12-14 12:40:01,481 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'POWERINDIA', 'isec_stock_code': 'ABBPOW', 'isec_token': '18457', 'company name': 'HITACHI ENERGY INDIA LIMITED', 'isec_token_level1': '4.1!18457', 'isec_token_level2': '4.2!18457'}
+2026-12-14 12:40:02,038 - Get Historical data V2 response
+2026-12-14 12:40:02,382 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'RELIANCE', 'isec_stock_code': 'RELIND', 'isec_token': '2885', 'company name': 'RELIANCE INDUSTRIES', 'isec_token_level1': '4.1!2885', 'isec_token_level2': '4.2!2885'}
+2026-12-14 12:40:02,860 - Get Historical data V2 response
+2026-12-14 12:40:03,241 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SBILIFE', 'isec_stock_code': 'SBILIF', 'isec_token': '21808', 'company name': 'SBI LIFE INSURANCE COMPANY LTD', 'isec_token_level1': '4.1!21808', 'isec_token_level2': '4.2!21808'}
+2026-12-14 12:40:03,702 - Get Historical data V2 response
+2026-12-14 12:40:04,328 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SBIN', 'isec_stock_code': 'STABAN', 'isec_token': '3045', 'company name': 'STATE BANK OF INDIA', 'isec_token_level1': '4.1!3045', 'isec_token_level2': '4.2!3045'}
+2026-12-14 12:40:05,416 - Get Historical data V2 response
+2026-12-14 12:40:06,493 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SHRIRAMFIN', 'isec_stock_code': 'SHRTRA', 'isec_token': '4306', 'company name': 'SHRIRAM FINANCE LIMITED', 'isec_token_level1': '4.1!4306', 'isec_token_level2': '4.2!4306'}
+2026-12-14 12:40:06,772 - Get Historical data V2 response
+2026-12-14 12:40:07,435 - Get Historical data V2 response
+2026-12-14 12:40:07,724 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SIEMENS', 'isec_stock_code': 'SIEMEN', 'isec_token': '3150', 'company name': 'SIEMENS LTD', 'isec_token_level1': '4.1!3150', 'isec_token_level2': '4.2!3150'}
+2026-12-14 12:40:07,843 - Get Historical data V2 response
+2026-12-14 12:40:08,235 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SOLARINDS', 'isec_stock_code': 'SOLIN', 'isec_token': '13332', 'company name': 'SOLAR INDUSTRIES INDIA LIMITED', 'isec_token_level1': '4.1!13332', 'isec_token_level2': '4.2!13332'}
+2026-12-14 12:40:08,400 - Get Historical data V2 response
+2026-12-14 12:40:08,649 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'SUNPHARMA', 'isec_stock_code': 'SUNPHA', 'isec_token': '3351', 'company name': 'SUN PHARMACEUTICAL INDUSTRIES', 'isec_token_level1': '4.1!3351', 'isec_token_level2': '4.2!3351'}
+2026-12-14 12:40:08,924 - Get Historical data V2 response
+2026-12-14 12:40:09,016 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATACAP', 'isec_stock_code': 'TATCAP', 'isec_token': '759265', 'company name': 'TATA CAPITAL LIMITED', 'isec_token_level1': '4.1!759265', 'isec_token_level2': '4.2!759265'}
+2026-12-14 12:40:09,342 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATACONSUM', 'isec_stock_code': 'TATGLO', 'isec_token': '3432', 'company name': 'TATA CONSUMER PRODUCTS LIMITED', 'isec_token_level1': '4.1!3432', 'isec_token_level2': '4.2!3432'}
+2026-12-14 12:40:09,879 - Get Historical data V2 response
+2026-12-14 12:40:10,643 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATAPOWER', 'isec_stock_code': 'TATPOW', 'isec_token': '3426', 'company name': 'TATA POWER CO LTD', 'isec_token_level1': '4.1!3426', 'isec_token_level2': '4.2!3426'}
+2026-12-14 12:40:10,894 - Get Historical data V2 response
+2026-12-14 12:40:11,630 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TATASTEEL', 'isec_stock_code': 'TATSTE', 'isec_token': '3499', 'company name': 'TATA STEEL LIMITED', 'isec_token_level1': '4.1!3499', 'isec_token_level2': '4.2!3499'}
+2026-12-14 12:40:11,683 - Get Historical data V2 response
+2026-12-14 12:40:12,446 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TCS', 'isec_stock_code': 'TCS', 'isec_token': '11536', 'company name': 'TATA CONSULTANCY SERVICES LTD', 'isec_token_level1': '4.1!11536', 'isec_token_level2': '4.2!11536'}
+2026-12-14 12:40:12,680 - Get Historical data V2 response
+2026-12-14 12:40:13,129 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TECHM', 'isec_stock_code': 'TECMAH', 'isec_token': '13538', 'company name': 'TECH MAHINDRA LIMITED', 'isec_token_level1': '4.1!13538', 'isec_token_level2': '4.2!13538'}
+2026-12-14 12:40:13,252 - Get Historical data V2 response
+2026-12-14 12:40:13,660 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TITAN', 'isec_stock_code': 'TITIND', 'isec_token': '3506', 'company name': 'TITAN COMPANY LIMITED', 'isec_token_level1': '4.1!3506', 'isec_token_level2': '4.2!3506'}
+2026-12-14 12:40:13,983 - Get Historical data V2 response
+2026-12-14 12:40:14,344 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TMCV', 'isec_stock_code': 'TATCOV', 'isec_token': '759782', 'company name': 'TATA MOTORS LIMITED', 'isec_token_level1': '4.1!759782', 'isec_token_level2': '4.2!759782'}
+2026-12-14 12:40:14,877 - Get Historical data V2 response
+2026-12-14 12:40:15,339 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TMPV', 'isec_stock_code': 'TATMOT', 'isec_token': '3456', 'company name': 'TATA MOTORS PAX VEHICLES LTD', 'isec_token_level1': '4.1!3456', 'isec_token_level2': '4.2!3456'}
+2026-12-14 12:40:15,781 - Get Historical data V2 response
+2026-12-14 12:40:16,172 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TORNTPHARM', 'isec_stock_code': 'TORPHA', 'isec_token': '3518', 'company name': 'TORRENT PHARMACEUTICALS LTD', 'isec_token_level1': '4.1!3518', 'isec_token_level2': '4.2!3518'}
+2026-12-14 12:40:16,632 - Get Historical data V2 response
+2026-12-14 12:40:17,281 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TRENT', 'isec_stock_code': 'TRENT', 'isec_token': '1964', 'company name': 'TRENT LTD', 'isec_token_level1': '4.1!1964', 'isec_token_level2': '4.2!1964'}
+2026-12-14 12:40:17,888 - Get Historical data V2 response
+2026-12-14 12:40:18,284 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'TVSMOTOR', 'isec_stock_code': 'TVSMOT', 'isec_token': '8479', 'company name': 'TVS MOTOR COMPANY LIMITED', 'isec_token_level1': '4.1!8479', 'isec_token_level2': '4.2!8479'}
+2026-12-14 12:40:18,388 - Get Historical data V2 response
+2026-12-14 12:40:18,759 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ULTRACEMCO', 'isec_stock_code': 'ULTCEM', 'isec_token': '11532', 'company name': 'ULTRATECH CEMENT LIMITED', 'isec_token_level1': '4.1!11532', 'isec_token_level2': '4.2!11532'}
+2026-12-14 12:40:19,138 - Get Historical data V2 response
+2026-12-14 12:40:19,472 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'UNIONBANK', 'isec_stock_code': 'UNIBAN', 'isec_token': '10753', 'company name': 'UNION BANK OF INDIA', 'isec_token_level1': '4.1!10753', 'isec_token_level2': '4.2!10753'}
+2026-12-14 12:40:20,122 - Get Historical data V2 response
+2026-12-14 12:40:20,699 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VAML', 'isec_stock_code': 'VEDALU', 'isec_token': '750174', 'company name': 'VEDANTA ALUMINIUM METAL LTD', 'isec_token_level1': '4.1!750174', 'isec_token_level2': '4.2!750174'}
+2026-12-14 12:40:20,994 - Get Historical data V2 response
+2026-12-14 12:40:21,420 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VBL', 'isec_stock_code': 'VARBEV', 'isec_token': '18921', 'company name': 'VARUN BEVERAGES LIMITED', 'isec_token_level1': '4.1!18921', 'isec_token_level2': '4.2!18921'}
+2026-12-14 12:40:21,702 - Get Historical data V2 response
+2026-12-14 12:40:22,061 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'VEDL', 'isec_stock_code': 'VEDLIM', 'isec_token': '3063', 'company name': 'VEDANTA LIMITED', 'isec_token_level1': '4.1!3063', 'isec_token_level2': '4.2!3063'}
+2026-12-14 12:40:22,568 - Get Historical data V2 response
+2026-12-14 12:40:23,544 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'WIPRO', 'isec_stock_code': 'WIPRO', 'isec_token': '3787', 'company name': 'WIPRO LTD', 'isec_token_level1': '4.1!3787', 'isec_token_level2': '4.2!3787'}
+2026-12-14 12:40:23,841 - Get Historical data V2 response
+2026-12-14 12:40:24,339 - Get Names response : {'exchange_code': 'NSE', 'exchange_stock_code': 'ZYDUSLIFE', 'isec_stock_code': 'CADHEA', 'isec_token': '7929', 'company name': 'ZYDUS LIFESCIENCES LIMITED', 'isec_token_level1': '4.1!7929', 'isec_token_level2': '4.2!7929'}
+2026-12-14 12:40:24,513 - Get Historical data V2 response
+2026-12-14 12:40:25,298 - Get Historical data V2 response
+2026-12-14 12:40:26,031 - Get Historical data V2 response
+2026-12-14 12:40:26,793 - Get Historical data V2 response
+2026-12-14 12:45:25,460 - Get Historical data V2 response
+2026-12-14 12:45:26,011 - Get Historical data V2 response
+2026-12-14 12:45:26,765 - Get Historical data V2 response
+2026-12-14 12:45:27,774 - Get Historical data V2 response
+2026-12-14 12:45:28,454 - Get Historical data V2 response
+2026-12-14 12:45:29,399 - Get Historical data V2 response
+2026-12-14 12:45:30,034 - Get Historical data V2 response
+2026-12-14 12:45:31,023 - Get Historical data V2 response
+2026-12-14 12:45:31,852 - Get Historical data V2 response
+2026-12-14 12:45:32,526 - Get Historical data V2 response
+2026-12-14 12:45:33,426 - Get Historical data V2 response
+2026-12-14 12:45:34,467 - Get Historical data V2 response
+2026-12-14 12:45:35,216 - Get Historical data V2 response
+2026-12-14 12:45:36,169 - Get Historical data V2 response
+2026-12-14 12:45:36,913 - Get Historical data V2 response
+2026-12-14 12:45:37,729 - Get Historical data V2 response
+2026-12-14 12:45:38,529 - Get Historical data V2 response
+2026-12-14 12:45:39,456 - Get Historical data V2 response
+2026-12-14 12:45:40,289 - Get Historical data V2 response
+2026-12-14 12:45:41,202 - Get Historical data V2 response
+2026-12-14 12:45:41,964 - Get Historical data V2 response
+2026-12-14 12:45:42,863 - Get Historical data V2 response
+2026-12-14 12:45:43,673 - Get Historical data V2 response
+2026-12-14 12:45:44,670 - Get Historical data V2 response
+2026-12-14 12:45:45,424 - Get Historical data V2 response
+2026-12-14 12:45:46,320 - Get Historical data V2 response
+2026-12-14 12:45:47,294 - Get Historical data V2 response
+2026-12-14 12:45:48,158 - Get Historical data V2 response
+2026-12-14 12:45:48,801 - Get Historical data V2 response
+2026-12-14 12:45:49,939 - Get Historical data V2 response
+2026-12-14 12:45:50,599 - Get Historical data V2 response
+2026-12-14 12:45:51,400 - Get Historical data V2 response
+2026-12-14 12:45:52,319 - Get Historical data V2 response
+2026-12-14 12:45:53,227 - Get Historical data V2 response
+2026-12-14 12:45:53,976 - Get Historical data V2 response
+2026-12-14 12:45:54,889 - Get Historical data V2 response
+2026-12-14 12:45:55,678 - Get Historical data V2 response
+2026-12-14 12:45:56,664 - Get Historical data V2 response
+2026-12-14 12:45:57,427 - Get Historical data V2 response
+2026-12-14 12:45:58,266 - Get Historical data V2 response
+2026-12-14 12:45:59,143 - Get Historical data V2 response
+2026-12-14 12:46:00,235 - Get Historical data V2 response
+2026-12-14 12:46:00,817 - Get Historical data V2 response
+2026-12-14 12:46:01,711 - Get Historical data V2 response
+2026-12-14 12:46:02,587 - Get Historical data V2 response
+2026-12-14 12:46:03,468 - Get Historical data V2 response
+2026-12-14 12:46:04,357 - Get Historical data V2 response
+2026-12-14 12:46:05,168 - Get Historical data V2 response
+2026-12-14 12:46:05,999 - Get Historical data V2 response
+2026-12-14 12:46:06,787 - Get Historical data V2 response
+2026-12-14 12:46:07,761 - Get Historical data V2 response
+2026-12-14 12:46:08,566 - Get Historical data V2 response
+2026-12-14 12:46:09,392 - Get Historical data V2 response
+2026-12-14 12:46:10,332 - Get Historical data V2 response
+2026-12-14 12:46:11,434 - Get Historical data V2 response
+2026-12-14 12:46:12,130 - Get Historical data V2 response
+2026-12-14 12:46:12,925 - Get Historical data V2 response
+2026-12-14 12:46:13,840 - Get Historical data V2 response
+2026-12-14 12:46:14,891 - Get Historical data V2 response
+2026-12-14 12:46:15,682 - Get Historical data V2 response
+2026-12-14 12:46:16,307 - Get Historical data V2 response
+2026-12-14 12:46:17,126 - Get Historical data V2 response
+2026-12-14 12:46:18,551 - Get Historical data V2 response
+2026-12-14 12:46:19,044 - Get Historical data V2 response
+2026-12-14 12:46:19,859 - Get Historical data V2 response
+2026-12-14 12:46:20,834 - Get Historical data V2 response
+2026-12-14 12:46:21,965 - Get Historical data V2 response
+2026-12-14 12:46:22,711 - Get Historical data V2 response
+2026-12-14 12:46:23,378 - Get Historical data V2 response
+2026-12-14 12:46:24,191 - Get Historical data V2 response
+2026-12-14 12:46:26,229 - Get Historical data V2 response
+2026-12-14 12:46:26,866 - Get Historical data V2 response
+2026-12-14 12:46:27,496 - Get Historical data V2 response
+2026-12-14 12:46:28,607 - Get Historical data V2 response
+2026-12-14 12:46:28,854 - Get Historical data V2 response
+2026-12-14 12:46:29,433 - Get Historical data V2 response
+2026-12-14 12:46:30,714 - Get Historical data V2 response
+2026-12-14 12:46:31,621 - Get Historical data V2 response
+2026-12-14 12:46:32,611 - Get Historical data V2 response
+2026-12-14 12:46:33,243 - Get Historical data V2 response
+2026-12-14 12:46:33,748 - Get Historical data V2 response
+2026-12-14 12:46:36,029 - Get Historical data V2 response
+2026-12-14 12:46:36,700 - Get Historical data V2 response
+2026-12-14 12:46:37,935 - Get Historical data V2 response
+2026-12-14 12:46:38,427 - Get Historical data V2 response
+2026-12-14 12:46:38,863 - Get Historical data V2 response
+2026-12-14 12:46:39,463 - Get Historical data V2 response
+2026-12-14 12:46:40,432 - Get Historical data V2 response
+2026-12-14 12:46:41,086 - Get Historical data V2 response
+2026-12-14 12:46:41,664 - Get Historical data V2 response
+2026-12-14 12:46:42,448 - Get Historical data V2 response
+2026-12-14 12:46:43,173 - Get Historical data V2 response
+2026-12-14 12:46:43,963 - Get Historical data V2 response
+2026-12-14 12:46:45,320 - Get Historical data V2 response
+2026-12-14 12:46:46,040 - Get Historical data V2 response
+2026-12-14 12:46:46,575 - Get Historical data V2 response
+2026-12-14 12:46:47,358 - Get Historical data V2 response
+2026-12-14 12:46:48,167 - Get Historical data V2 response
+2026-12-14 12:46:48,889 - Get Historical data V2 response
+2026-12-14 12:46:49,782 - Get Historical data V2 response

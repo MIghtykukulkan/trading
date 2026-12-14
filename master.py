@@ -7,31 +7,35 @@ from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.tools import tool
-from langchain_ollama import ChatOllama
 from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from master_store import (
-    add_learning_note,
     analytics_report,
     approved_strategy_settings,
     create_proposal,
+    get_run,
     initialize_store,
     interrupt_stale_runs,
-    latest_run,
     list_research_items,
+    save_daily_learning,
     trade_report,
     update_run,
 )
 from paper_engine import run_live_paper_session
-from picker import scan_unusual_stocks
-from research import ingest_public_research, recall, remember_daily_learning
+from picker import (
+    PICKER_OPTIONS,
+    list_market_pickers,
+    scan_unusual_stocks,
+)
+from research import ingest_public_research, process_memory_outbox, recall
 from trader import review_paper_results
 from nse_calendar import calendar_status
+from model_providers import ModelUsageCallback, build_chat_model
 
 
 SYSTEM_PROMPT = (
-    "You are Master, a local LangGraph coordinator for a PAPER-ONLY Indian "
+    "You are Master, a LangGraph coordinator for a PAPER-ONLY Indian "
     "equity trading research system. Never submit, claim, or advise a live "
     "order. The daily session uses live market-data candles to simulate "
     "isolated ORB and VWAP-reclaim strategies; it is not a historical "
@@ -44,8 +48,14 @@ SYSTEM_PROMPT = (
     "maximum entry extension (0.1–1.5%). The 1% risk and five-position "
     "limits are fixed. For news, NSE disclosures, or strategy "
     "research, call the RSS research tools and cite the exact returned URLs "
-    "and publication dates. Never execute downloaded code. Be explicit when "
-    "data is unavailable or a task fails. Do not run or describe historical "
+    "and publication dates. Use list_market_pickers to inspect the available "
+    "stock selectors, then choose the named picker that best fits the current "
+    "session conditions. If balanced criteria return no picks, prefer "
+    "best_available rather than inventing candidates. Never execute downloaded "
+    "code. Be explicit when "
+    "data is unavailable or a task fails. Starting or stopping a session "
+    "only creates a pending dashboard request; do not claim the action is "
+    "complete until the user confirms it there. Do not run or describe historical "
     "backtests unless the user specifically asks."
 )
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -57,8 +67,58 @@ class PaperSessionManager:
         self._thread: threading.Thread | None = None
         self._stop_event: threading.Event | None = None
         self._last_error: str | None = None
+        self._pending_action: str | None = None
+        self._pending_picker_name = "balanced_activity"
 
-    def start(self) -> str:
+    def request_action(
+        self,
+        action: str,
+        picker_name: str = "balanced_activity",
+    ) -> str:
+        if action not in {"start", "stop"}:
+            raise ValueError(f"Unsupported session action: {action}")
+        if picker_name not in PICKER_OPTIONS:
+            raise ValueError(
+                f"Unsupported picker '{picker_name}'. "
+                f"Choose one of: {', '.join(PICKER_OPTIONS)}"
+            )
+        with self._lock:
+            self._pending_action = action
+            self._pending_picker_name = picker_name
+        verb = "start" if action == "start" else "stop"
+        return (
+            f"Master requested to {verb} the paper session. Confirm or cancel "
+            "this request in the dashboard before it takes effect."
+        )
+
+    def pending_action(self) -> str | None:
+        with self._lock:
+            return self._pending_action
+
+    def pending_picker_name(self) -> str:
+        with self._lock:
+            return self._pending_picker_name
+
+    def cancel_pending_action(self) -> None:
+        with self._lock:
+            self._pending_action = None
+            self._pending_picker_name = "balanced_activity"
+
+    def confirm_pending_action(self) -> str:
+        with self._lock:
+            action = self._pending_action
+            picker_name = self._pending_picker_name
+            self._pending_action = None
+            self._pending_picker_name = "balanced_activity"
+        if action == "start":
+            return self.start(picker_name)
+        if action == "stop":
+            return self.stop()
+        return "There is no pending paper-session action to confirm."
+
+    def start(self, picker_name: str = "balanced_activity") -> str:
+        if picker_name not in PICKER_OPTIONS:
+            raise ValueError(f"Unsupported picker '{picker_name}'.")
         now = datetime.now(IST)
         calendar = calendar_status(now.date())
         if not calendar["available"]:
@@ -76,7 +136,7 @@ class PaperSessionManager:
             self._last_error = None
             self._thread = threading.Thread(
                 target=self._run,
-                args=(self._stop_event,),
+                args=(self._stop_event, picker_name),
                 name="master-paper-session",
                 daemon=True,
             )
@@ -98,18 +158,26 @@ class PaperSessionManager:
     def last_error(self) -> str | None:
         return self._last_error
 
-    def _run(self, stop_event: threading.Event) -> None:
+    def _run(
+        self,
+        stop_event: threading.Event,
+        picker_name: str = "balanced_activity",
+    ) -> None:
         try:
-            run_id = run_live_paper_session(stop_event)
-            run = latest_run()
-            if run is None or run["id"] != run_id:
+            run_id = run_live_paper_session(
+                stop_event,
+                picker_name=picker_name,
+            )
+            run = get_run(run_id)
+            if run is None:
                 return
             session_trades = [
                 trade
-                for trade in analytics_report()["trades"]
+                for trade in trade_report()["trades"]
                 if trade["session_date"] == run["session_date"]
             ]
             closed = [trade for trade in session_trades if trade["status"] == "closed"]
+            open_count = sum(trade["status"] == "open" for trade in session_trades)
             session_pnl = sum(float(trade["realized_pnl"] or 0) for trade in closed)
             wins = sum(1 for trade in closed if float(trade["realized_pnl"] or 0) > 0)
             strategies = ", ".join(sorted({
@@ -118,20 +186,19 @@ class PaperSessionManager:
             facts = (
                 f"Paper session {run['session_date']}: "
                 f"{len(session_trades)} simulated trades, "
-                f"{len(closed)} closed, {wins} wins, "
+                f"{len(closed)} closed, {open_count} still open, {wins} wins, "
                 f"{len(closed) - wins} losses, realized P&L Rs {session_pnl:.2f}. "
                 f"Strategies: {strategies}, using picker candidates. "
                 "This is observation, not proof of future performance."
             )
-            add_learning_note(
-                "daily_paper_session",
-                facts,
-                {"run_id": run_id, "session_date": run["session_date"]},
-            )
-            try:
-                remember_daily_learning(facts, run["session_date"])
-            except Exception as error:
-                self._last_error = f"SQLite lesson saved, but ChromaDB memory failed: {error}"
+            save_daily_learning(run_id, run["session_date"], facts)
+            memory_result = process_memory_outbox(limit=1000)
+            if memory_result["errors"]:
+                self._last_error = (
+                    "Paper session completed; ChromaDB memory processing failed "
+                    "and has been queued for retry: "
+                    + "; ".join(memory_result["errors"])
+                )
                 update_run(
                     run_id,
                     status="completed_with_errors",
@@ -148,21 +215,27 @@ interrupt_stale_runs()
 
 
 @tool
-def start_live_paper_session() -> str:
-    """Start the dashboard-controlled live paper session for today's NSE market."""
-    return SESSION_MANAGER.start()
+def start_live_paper_session(
+    picker_name: str = "balanced_activity",
+) -> str:
+    """Request a paper session start with a named picker; dashboard confirmation is required."""
+    return SESSION_MANAGER.request_action("start", picker_name)
 
 
 @tool
 def stop_live_paper_session() -> str:
-    """Stop the active paper session and close open simulated positions."""
-    return SESSION_MANAGER.stop()
+    """Request a paper session stop; dashboard confirmation is required."""
+    return SESSION_MANAGER.request_action("stop")
 
 
 @tool
 def get_paper_performance_report() -> str:
-    """Return persistent paper trades, realized profit/loss, and open positions."""
-    return json.dumps(trade_report(), indent=2, default=str)
+    """Return persistent paper trades, realized and unrealized results, and open positions."""
+    return json.dumps(
+        {"ledger": trade_report(), "analytics": analytics_report()},
+        indent=2,
+        default=str,
+    )
 
 
 @tool
@@ -172,12 +245,13 @@ def get_paper_analytics_report() -> str:
 
 
 @tool
-def scan_market_activity() -> str:
-    """Run the NIFTY 100 picker against the latest completed daily candles."""
+def scan_market_activity(picker_name: str = "balanced_activity") -> str:
+    """Run a named NIFTY 100 picker against completed same-day intraday candles."""
     settings = approved_strategy_settings()
     return scan_unusual_stocks(
         min_relative_volume=settings["min_relative_volume"],
         min_absolute_move_pct=settings["min_absolute_move_pct"],
+        picker_name=picker_name,
     )
 
 
@@ -286,37 +360,69 @@ def propose_strategy_adjustment(
     )
 
 
-@tool
-def ask_trader_to_review_paper_results(question: str) -> str:
-    """Ask the local trader sub-agent to reflect on recorded paper-only facts."""
-    report = json.dumps(trade_report(), indent=2, default=str)
-    return review_paper_results(f"User question: {question}\n\nPaper ledger:\n{report}")
+def _trader_review_tool(provider: str, model_name: str):
+    @tool
+    def ask_trader_to_review_paper_results(question: str) -> str:
+        """Ask the Trader sub-agent to reflect on recorded paper-only facts."""
+        report = json.dumps(trade_report(), indent=2, default=str)
+        return review_paper_results(
+            f"User question: {question}\n\nPaper ledger:\n{report}",
+            provider=provider,
+            model_name=model_name,
+        )
+
+    return ask_trader_to_review_paper_results
 
 
-def build_graph():
-    model = ChatOllama(
-        model=os.environ.get("OLLAMA_MODEL", "llama3.1"),
-        base_url=os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434"),
+def build_graph(
+    master_model: str | None = None,
+    trader_model: str | None = None,
+    master_provider: str | None = None,
+    trader_provider: str | None = None,
+):
+    master_provider = master_provider or os.environ.get("MASTER_MODEL_PROVIDER", "ollama")
+    trader_provider = trader_provider or os.environ.get("TRADER_MODEL_PROVIDER", "ollama")
+    default_model = os.environ.get("OLLAMA_MODEL", "llama3.1")
+    master_model = (
+        master_model
+        or os.environ.get("MASTER_MODEL_NAME")
+        or os.environ.get("OLLAMA_MASTER_MODEL", default_model)
     )
+    trader_model = (
+        trader_model
+        or os.environ.get("TRADER_MODEL_NAME")
+        or os.environ.get("OLLAMA_TRADER_MODEL", default_model)
+    )
+    model = build_chat_model(master_provider, master_model)
+    trader_review = _trader_review_tool(trader_provider, trader_model)
+    usage_callback = ModelUsageCallback(master_provider, master_model)
     tools = [
         start_live_paper_session,
         stop_live_paper_session,
         get_paper_performance_report,
         get_paper_analytics_report,
         scan_market_activity,
+        list_market_pickers,
         research_market_news,
         research_intraday_strategies,
         research_nse_disclosures,
         refresh_nse_holiday_calendar,
         search_master_memory,
         propose_strategy_adjustment,
-        ask_trader_to_review_paper_results,
+        trader_review,
     ]
     model_with_tools = model.bind_tools(tools)
 
     def call_model(state: MessagesState):
         messages = [SystemMessage(content=SYSTEM_PROMPT), *state["messages"]]
-        return {"messages": [model_with_tools.invoke(messages)]}
+        return {
+            "messages": [
+                model_with_tools.invoke(
+                    messages,
+                    config={"callbacks": [usage_callback]},
+                )
+            ]
+        }
 
     workflow = StateGraph(MessagesState)
     workflow.add_node("master", call_model)

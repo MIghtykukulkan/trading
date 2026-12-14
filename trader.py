@@ -5,11 +5,11 @@ from pathlib import Path
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.tools import tool
-from langchain_ollama import ChatOllama
 from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from broker_secrets import load_breeze_secrets
+from model_providers import ModelUsageCallback, build_chat_model
 from picker import pick_unusual_stocks
 from strategies.paper.kotegawa_paper import run_kotegawa_strategy
 from strategies.paper.orb_paper import run_orb_strategy
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 SCRIPT_TIMEOUT_SECONDS = 600
 SCRIPT_FILES = {"myapp.py"}
 SYSTEM_PROMPT = (
-    "You are a local trading research assistant. Use the Kotegawa and ORB "
+    "You are a trading research assistant. Use the Kotegawa and ORB "
     "paper strategy tools only when asked. To scan for today's unusual "
     "NIFTY 100 activity, call pick_unusual_stocks. If the user asks to run "
     "a strategy on the picks, pass the returned symbols to that strategy's "
@@ -42,7 +42,12 @@ def _run_script(filename: str) -> str:
     script_env = os.environ.copy()
     for name in ("BREEZE_API_KEY", "BREEZE_API_SECRET", "BREEZE_SESSION_TOKEN"):
         script_env.pop(name, None)
-    script_env.pop("OPENAI_API_KEY", None)
+    for name in (
+        "OPENAI_API_KEY",
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_AI_API_KEY",
+    ):
+        script_env.pop(name, None)
     script_env.pop("OPENAI_MODEL", None)
     try:
         result = subprocess.run(
@@ -68,11 +73,18 @@ def read_account_snapshot() -> str:
     return _run_script("myapp.py")
 
 
-def build_graph():
-    model = ChatOllama(
-        model=os.environ.get("OLLAMA_MODEL", "llama3.1"),
-        base_url=os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434"),
+def build_graph(
+    provider: str | None = None,
+    model_name: str | None = None,
+):
+    provider = provider or os.environ.get("TRADER_MODEL_PROVIDER", "ollama")
+    model_name = (
+        model_name
+        or os.environ.get("TRADER_MODEL_NAME")
+        or os.environ.get("OLLAMA_TRADER_MODEL", os.environ.get("OLLAMA_MODEL", "llama3.1"))
     )
+    model = build_chat_model(provider, model_name)
+    usage_callback = ModelUsageCallback(provider, model_name)
     tools = [
         pick_unusual_stocks,
         run_kotegawa_strategy,
@@ -83,7 +95,14 @@ def build_graph():
 
     def call_model(state: MessagesState):
         messages = [SystemMessage(content=SYSTEM_PROMPT), *state["messages"]]
-        return {"messages": [model_with_tools.invoke(messages)]}
+        return {
+            "messages": [
+                model_with_tools.invoke(
+                    messages,
+                    config={"callbacks": [usage_callback]},
+                )
+            ]
+        }
 
     workflow = StateGraph(MessagesState)
     workflow.add_node("agent", call_model)
@@ -94,12 +113,19 @@ def build_graph():
     return workflow.compile()
 
 
-def review_paper_results(report: str) -> str:
-    """Provide a bounded, local-model reflection on observed paper results."""
-    model = ChatOllama(
-        model=os.environ.get("OLLAMA_MODEL", "llama3.1"),
-        base_url=os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434"),
+def review_paper_results(
+    report: str,
+    model_name: str | None = None,
+    provider: str | None = None,
+) -> str:
+    """Provide a bounded model reflection on observed paper results."""
+    provider = provider or os.environ.get("TRADER_MODEL_PROVIDER", "ollama")
+    model_name = (
+        model_name
+        or os.environ.get("TRADER_MODEL_NAME")
+        or os.environ.get("OLLAMA_TRADER_MODEL", os.environ.get("OLLAMA_MODEL", "llama3.1"))
     )
+    model = build_chat_model(provider, model_name)
     response = model.invoke(
         [
             SystemMessage(
@@ -112,7 +138,8 @@ def review_paper_results(report: str) -> str:
                 )
             ),
             HumanMessage(content=report),
-        ]
+        ],
+        config={"callbacks": [ModelUsageCallback(provider, model_name)]},
     )
     return str(response.content)
 

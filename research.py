@@ -14,7 +14,13 @@ from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings
 
-from master_store import initialize_store, save_research_item
+from master_store import (
+    claim_memory_outbox,
+    complete_memory_event,
+    initialize_store,
+    retry_memory_event,
+    save_research_item,
+)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -181,3 +187,29 @@ def remember_closed_trade(trade: dict[str, object]) -> None:
             "trade_id": str(trade["id"]),
         },
     )
+
+
+def process_memory_outbox(limit: int = 20) -> dict[str, object]:
+    events = claim_memory_outbox(limit=limit)
+    processed = 0
+    errors: list[str] = []
+    for event in events:
+        try:
+            if event["event_type"] == "closed_trade":
+                remember_closed_trade(event["payload"])
+            elif event["event_type"] == "daily_learning":
+                payload = event["payload"]
+                remember(
+                    str(payload["content"]),
+                    category="daily_paper_learning",
+                    metadata=payload.get("metadata"),
+                )
+            else:
+                raise ValueError(f"Unknown memory event type: {event['event_type']}")
+        except Exception as error:
+            retry_memory_event(int(event["id"]), str(error))
+            errors.append(f"{event['event_key']}: {error}")
+        else:
+            complete_memory_event(int(event["id"]))
+            processed += 1
+    return {"processed": processed, "errors": errors, "remaining": len(events) - processed}

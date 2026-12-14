@@ -13,12 +13,48 @@ from master_store import (
     list_learning_notes,
     list_proposals,
     list_research_items,
+    model_usage_report,
     trade_report,
 )
+from model_providers import MODEL_PROVIDERS, available_models
 from nse_calendar import calendar_status
 
 
 IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def _model_index(options: list[str], preferred: str) -> int:
+    if preferred in options:
+        return options.index(preferred)
+    if ":" not in preferred and f"{preferred}:latest" in options:
+        return options.index(f"{preferred}:latest")
+    return 0
+
+
+def _configured_agent_provider(agent: str) -> str:
+    provider = os.environ.get(f"{agent.upper()}_MODEL_PROVIDER", "ollama")
+    return provider if provider in MODEL_PROVIDERS else "ollama"
+
+
+def _provider_label(provider: str) -> str:
+    return {
+        "ollama": "Ollama",
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+    }.get(provider, provider)
+
+
+def _configured_agent_model(agent: str, provider: str | None = None) -> str:
+    provider = provider or _configured_agent_provider(agent)
+    if provider != "ollama":
+        return os.environ.get(f"{agent.upper()}_MODEL_NAME", "")
+    default_model = os.environ.get("OLLAMA_MODEL", "llama3.1")
+    return os.environ.get(f"OLLAMA_{agent.upper()}_MODEL", default_model)
+
+
+@st.cache_data(ttl=300)
+def _cached_models(provider: str) -> list[str]:
+    return available_models(provider)
 
 
 st.set_page_config(page_title="Trading Master", page_icon="📊", layout="wide")
@@ -30,11 +66,105 @@ st.caption(
 
 page = st.sidebar.radio("Page", ["Paper dashboard", "Agent orchestration"])
 if page == "Agent orchestration":
-    chat_model = os.environ.get("OLLAMA_MODEL", "llama3.1")
+    master_provider = st.session_state.get(
+        "master_provider",
+        _configured_agent_provider("master"),
+    )
+    trader_provider = st.session_state.get(
+        "trader_provider",
+        _configured_agent_provider("trader"),
+    )
+    chat_model = st.session_state.get(
+        "master_model",
+        _configured_agent_model("master", master_provider),
+    )
+    trader_model = st.session_state.get(
+        "trader_model",
+        _configured_agent_model("trader", trader_provider),
+    )
     embedding_model = os.environ.get("OLLAMA_EMBEDDING_MODEL", "nomic-embed-text")
     ollama_url = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
     st.header("Agents, models & orchestration")
-    st.caption("All model calls use the configured local Ollama service.")
+    st.caption(
+        "Ollama runs locally. Selecting OpenAI or OpenRouter sends prompts and "
+        "conversation context to that provider."
+    )
+
+    st.subheader("Next-run model configuration")
+    st.caption(
+        "Changes apply to the next Master chat/session graph and Trader review "
+        "and do not change the currently running session."
+    )
+    configured_master_provider = st.session_state.get(
+        "master_provider",
+        _configured_agent_provider("master"),
+    )
+    configured_trader_provider = st.session_state.get(
+        "trader_provider",
+        _configured_agent_provider("trader"),
+    )
+    if st.session_state.get("config_master_provider") not in MODEL_PROVIDERS:
+        st.session_state["config_master_provider"] = configured_master_provider
+    if st.session_state.get("config_trader_provider") not in MODEL_PROVIDERS:
+        st.session_state["config_trader_provider"] = configured_trader_provider
+
+    master_provider_choice = st.selectbox(
+        "Master provider",
+        list(MODEL_PROVIDERS),
+        format_func=_provider_label,
+        key="config_master_provider",
+    )
+    trader_provider_choice = st.selectbox(
+        "Trader review provider",
+        list(MODEL_PROVIDERS),
+        format_func=_provider_label,
+        key="config_trader_provider",
+    )
+
+    selected_models: dict[str, str | None] = {}
+    for agent, provider in (
+        ("master", master_provider_choice),
+        ("trader", trader_provider_choice),
+    ):
+        try:
+            models = _cached_models(provider)
+        except RuntimeError as error:
+            st.error(f"{agent.title()} model list unavailable: {error}")
+            selected_models[agent] = None
+            continue
+        if not models:
+            st.error(f"No compatible text models were returned by {provider}.")
+            selected_models[agent] = None
+            continue
+        current_model = st.session_state.get(
+            f"{agent}_model",
+            _configured_agent_model(agent, provider),
+        )
+        choice_key = f"config_{agent}_model"
+        if st.session_state.get(choice_key) not in models:
+            st.session_state[choice_key] = models[
+                _model_index(models, current_model)
+            ]
+        selected_models[agent] = st.selectbox(
+            "Master agent model" if agent == "master" else "Trader review model",
+            models,
+            key=choice_key,
+        )
+
+    if st.button("Save next-run model configuration", type="primary"):
+        if selected_models["master"] is None or selected_models["trader"] is None:
+            st.error("Model configuration was not saved because a model list is unavailable.")
+        else:
+            st.session_state["master_provider"] = master_provider_choice
+            st.session_state["trader_provider"] = trader_provider_choice
+            st.session_state["master_model"] = selected_models["master"]
+            st.session_state["trader_model"] = selected_models["trader"]
+            st.success("Saved. The next run will use this configuration.")
+            st.rerun()
+    st.caption(
+        "The ChromaDB embedding model remains fixed to preserve the existing "
+        "vector collection."
+    )
 
     st.subheader("Agents and components")
     st.dataframe(
@@ -42,7 +172,7 @@ if page == "Agent orchestration":
             {
                 "Component": "Master",
                 "Role": "LangGraph coordinator and dashboard chat",
-                "Model": chat_model,
+                "Model": f"{_provider_label(master_provider)} / {chat_model}",
             },
             {
                 "Component": "Picker",
@@ -67,7 +197,7 @@ if page == "Agent orchestration":
             {
                 "Component": "Trader review",
                 "Role": "Paper-results reflection sub-agent",
-                "Model": chat_model,
+                "Model": f"{_provider_label(trader_provider)} / {trader_model}",
             },
             {
                 "Component": "Research memory",
@@ -78,7 +208,19 @@ if page == "Agent orchestration":
         hide_index=True,
         use_container_width=True,
     )
-    st.caption(f"Ollama endpoint: {ollama_url} · No OpenAI model is configured.")
+    st.caption(f"Ollama endpoint: {ollama_url}")
+
+    st.subheader("LLM token usage")
+    st.caption(
+        "Provider-reported Master/Trader chat usage, grouped by provider and "
+        "model. ChromaDB embedding usage is not tracked. Some responses may "
+        "not include token counts; prompt and response content is not stored."
+    )
+    usage_rows = model_usage_report()
+    if usage_rows:
+        st.dataframe(usage_rows, hide_index=True, use_container_width=True)
+    else:
+        st.info("No provider-reported token usage has been recorded yet.")
 
     st.subheader("Orchestration flow")
     st.graphviz_chart(
@@ -123,6 +265,10 @@ def _session_open() -> bool:
         and wall_time(9, 15) <= now.time().replace(tzinfo=None) <= wall_time(15, 30)
     )
 
+
+if st.session_state.get("session_start_notice"):
+    st.info(st.session_state.pop("session_start_notice"))
+
 if st.sidebar.button("Refresh NSE holiday calendar", use_container_width=True):
     calendar = calendar_status(datetime.now(IST).date(), force_refresh=True)
     if calendar["available"] and not calendar["stale"]:
@@ -146,10 +292,15 @@ with left:
     if st.button(
         "Start live paper session",
         type="primary",
-        disabled=SESSION_MANAGER.is_running() or not _session_open(),
+        disabled=(
+            SESSION_MANAGER.is_running()
+            or not _session_open()
+            or SESSION_MANAGER.pending_action() is not None
+        ),
         use_container_width=True,
     ):
-        st.info(SESSION_MANAGER.start())
+        st.session_state["session_start_notice"] = SESSION_MANAGER.start()
+        st.rerun()
 with right:
     if st.button(
         "Stop paper session",
@@ -197,12 +348,39 @@ def render_live_report():
 
     st.subheader("Paper performance")
     realized = float(report["realized_pnl"] or 0)
-    first, second, third, fourth, fifth = st.columns(5)
+    first, second, third, fourth = st.columns(4)
     first.metric("Realized P&L", f"₹{realized:,.2f}")
     second.metric("Closed trades", int(report["closed_count"] or 0))
     third.metric("Wins / losses", f"{int(report['wins'] or 0)} / {int(report['losses'] or 0)}")
     fourth.metric("Open positions", len(report["open_positions"]))
-    fifth.metric("Max drawdown", f"₹{analytics['max_drawdown']:,.2f}")
+    fifth, sixth, seventh, eighth = st.columns(4)
+    fifth.metric(
+        "Current equity",
+        f"₹{analytics['current_equity']:,.2f}"
+        if analytics["current_equity"] is not None
+        else "Incomplete marks",
+    )
+    sixth.metric(
+        "Unrealized P&L",
+        f"₹{analytics['current_unrealized_pnl']:,.2f}"
+        if analytics["current_unrealized_pnl"] is not None
+        else "Unavailable",
+    )
+    seventh.metric(
+        "Open risk",
+        f"₹{analytics['current_open_risk']:,.2f}"
+        if analytics["current_open_risk"] is not None
+        else "Unavailable",
+    )
+    eighth.metric(
+        "Max MTM drawdown",
+        f"₹{analytics['max_drawdown_mark_to_market']:,.2f}",
+    )
+    st.caption(
+        f"Realized-only max drawdown: ₹{analytics['max_drawdown_realized']:,.2f} · "
+        f"Unmarked open positions: {analytics['unmarked_positions']} · "
+        f"Last equity snapshot: {analytics['equity_snapshot_at'] or 'not recorded'}"
+    )
 
     analytics_col1, analytics_col2 = st.columns(2)
     with analytics_col1:
@@ -322,7 +500,12 @@ if prompt:
         status = st.status("Master is working...", expanded=True)
         response_text = ""
         try:
-            graph = build_graph()
+            graph = build_graph(
+                master_model=st.session_state.get("master_model"),
+                trader_model=st.session_state.get("trader_model"),
+                master_provider=st.session_state.get("master_provider"),
+                trader_provider=st.session_state.get("trader_provider"),
+            )
             for update in graph.stream(
                 {"messages": st.session_state.master_messages},
                 stream_mode="updates",
@@ -354,3 +537,30 @@ if prompt:
             st.session_state.master_messages.append(
                 {"role": "assistant", "content": response_text}
             )
+
+pending_action = SESSION_MANAGER.pending_action()
+if pending_action is not None:
+    action_label = "start" if pending_action == "start" else "stop"
+    picker_detail = (
+        f" Selected picker: {SESSION_MANAGER.pending_picker_name()}."
+        if pending_action == "start"
+        else ""
+    )
+    st.warning(
+        f"Master requested to {action_label} the paper session. "
+        f"No action will occur until you confirm.{picker_detail}"
+    )
+    confirm_col, cancel_col = st.columns(2)
+    if confirm_col.button(
+        f"Confirm {action_label}",
+        key="confirm_master_session_action",
+        type="primary",
+    ):
+        st.info(SESSION_MANAGER.confirm_pending_action())
+        st.rerun()
+    if cancel_col.button(
+        "Cancel request",
+        key="cancel_master_session_action",
+    ):
+        SESSION_MANAGER.cancel_pending_action()
+        st.rerun()
